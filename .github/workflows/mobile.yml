@@ -257,7 +257,14 @@ jobs:
             --name mobile-sighted \
             < /dev/null > kane-sighted.ndjson 2> kane-sighted.stderr.log
           echo $? > exit-sighted.txt
-          exit 0
+          exit 0 # recorded here; the job fails at the end (after the evidence is uploaded) if any lane failed
+
+      - name: Shut the simulator down again before the next Kane boot
+        if: ${{ inputs.target == 'simulator' && !inputs.setup_only && inputs.lanes == 'both' }}
+        run: |
+          # The sighted lane left the device booted; Kane's own `simctl boot` fails on a booted device (SimError 405).
+          xcrun simctl shutdown all || true
+          sleep 5
 
       - name: Kane run — blind (accessibility-only) objective
         if: ${{ !inputs.setup_only && (inputs.lanes == 'both' || inputs.lanes == 'blind') }}
@@ -279,7 +286,7 @@ jobs:
             --name mobile-blind \
             < /dev/null > kane-blind.ndjson 2> kane-blind.stderr.log
           echo $? > exit-blind.txt
-          exit 0
+          exit 0 # recorded here; the job fails at the end if any lane failed
 
       - name: Summarize run_ends
         if: ${{ !inputs.setup_only }}
@@ -304,3 +311,16 @@ jobs:
           name: mobile-evidence-${{ github.run_id }}
           path: runs/mobile-ci/
           if-no-files-found: warn
+
+      - name: Fail the job if any Kane lane exited non-zero
+        if: ${{ !inputs.setup_only }}
+        working-directory: runs/mobile-ci
+        run: |
+          status=0
+          for f in exit-*.txt; do
+            [ -f "$f" ] || continue
+            code="$(cat "$f")"
+            echo "$f: $code"
+            [ "$code" = "0" ] || status=1
+          done
+          exit $status

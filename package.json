@@ -8,7 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "demo": "pnpm --filter theater build && echo 'Blind Run Theater: open http://localhost:4320/?run=latest' && pnpm --filter theater preview",
+    "demo": "pnpm --filter theater build && node apps/theater/scripts/encore-apps.mjs && echo \"Blind Run Theater: http://localhost:${PORT:-4320}/?run=latest  \u00b7  try the app: /encore-baseline/ and /encore-fixed/\" && pnpm --filter theater preview",
     "live": "node packages/blindrun/bin/blindrun.js demo",
     "blindrun": "node packages/blindrun/bin/blindrun.js",
     "test": "pnpm -r --if-present test && node --test \"tests/*.test.mjs\"",

@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # encore-apps builds the run's baseline commit with git archive
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -33,9 +35,18 @@ jobs:
           test -f apps/theater/dist/index.html
           test -f apps/theater/dist/runs/index.json
           node -e "const i=require('./apps/theater/dist/runs/index.json'); console.log(i.map(r=>r.id+(r.fixture?' (fixture)':'')).join('\n')); if(!i.length) process.exit(1)"
-      - name: Demo serves the Theater
+      - name: Build the featured run's baseline and fixed Encore
+        run: |
+          node apps/theater/scripts/encore-apps.mjs
+          test -f apps/theater/dist/encore-baseline/index.html
+          test -f apps/theater/dist/encore-fixed/index.html
+      - name: Demo serves the Theater and both Encore builds
         run: |
           pnpm --filter theater preview > /tmp/preview.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://localhost:4320/ > /tmp/index.html && break; sleep 1; done
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4320/ > /tmp/index.html && break; sleep 1; done
           grep -q '<div id="root"' /tmp/index.html
-          curl -fsS http://localhost:4320/runs/index.json | head -c 300
+          curl -fsS http://127.0.0.1:4320/runs/index.json | head -c 300; echo
+          curl -fsS http://127.0.0.1:4320/encore-baseline/ | grep -q 'Encore'
+          curl -fsS http://127.0.0.1:4320/encore-fixed/ | grep -q 'Encore'
+      - name: The Theater renders Kane's verdict (headless Chrome DOM dump)
+        run: node scripts/ci-theater-check.mjs http://127.0.0.1:4320

@@ -47,7 +47,9 @@ function ChapterBody({ run, show, chapter, local, settings }: { run: Run; show: 
       return <VerdictOverRace run={run} show={show} chapter={chapter} local={local} settings={settings} />;
     }
     case 'fix': {
-      const prevVerdict = [...run.lanes.values()].filter((l) => l.status === 'failed' && l.kind === 'blind').at(chapter.fix.attempt - 1);
+      // The verdict the agent was briefed with: the last blind run replayed before this fix.
+      const before = show.chapters.slice(0, show.chapters.indexOf(chapter)).filter((c) => c.kind === 'race' && c.blind).at(-1);
+      const prevVerdict = before?.kind === 'race' ? before.blind?.lane : undefined;
       const agent = typeof chapter.fix.result?.agent === 'string' ? (chapter.fix.result.agent as string) : 'Claude Code';
       return <Fix fix={chapter.fix} local={local} typingMs={chapter.typingMs} verdict={prevVerdict?.runEnd?.verdict ?? prevVerdict?.meta?.verdict} agentName={agent} />;
     }
@@ -60,6 +62,7 @@ function VerdictOverRace({ run, show, chapter, local, settings }: { run: Run; sh
   // The race this verdict judges stays underneath, frozen on its last frame.
   const prev = show.chapters[show.chapters.indexOf(chapter) - 1];
   const race = prev?.kind === 'race' ? prev : null;
+  const next = show.chapters[show.chapters.indexOf(chapter) + 1];
   const dim = easeInOut(clamp(local / 900));
   return (
     <>
@@ -68,13 +71,18 @@ function VerdictOverRace({ run, show, chapter, local, settings }: { run: Run; sh
           <Race sighted={race.sighted} blind={race.blind} local={race.end - race.start} round={race.round} expect={run.meta.expect} lens={settings.lens} revealPage={settings.revealPage} analyser={null} />
         </div>
       )}
-      <Verdict lane={chapter.lane} local={local} fixture={run.fixture} />
+      <Verdict lane={chapter.lane} local={local} fixture={run.fixture} recheckNext={next?.kind === 'race' && next.role === 'recheck'} />
     </>
   );
 }
 
 function StageHeader({ run, chapter, compact }: { run: Run; chapter: Chapter; compact: boolean }) {
-  const eyebrow = chapter.kind === 'race' ? (chapter.round === 1 ? 'Round 1 · same task, two users' : `Round ${chapter.round} · after the agent’s fix`) : chapter.title;
+  const eyebrow = chapter.kind === 'race'
+    ? chapter.round === 1 ? 'Round 1 · same task, two users'
+      : chapter.role === 'recheck' ? `Round ${chapter.round} · Kane re-runs its own failed try`
+        : chapter.role === 'confirm' ? `Round ${chapter.round} · second blind pass to confirm`
+          : `Round ${chapter.round} · after the agent’s fix`
+    : chapter.title;
   return (
     <header className="absolute inset-x-0 top-0 flex h-[100px] items-center justify-between px-16">
       <div className="flex items-center gap-3">

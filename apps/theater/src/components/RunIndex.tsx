@@ -66,6 +66,11 @@ function RunCard({ run, featured }: { run: RunSummary; featured: boolean }) {
           <div className="grid size-full place-items-center text-faint">No preview</div>
         )}
         <div className={`absolute inset-0 ${featured ? 'bg-gradient-to-r from-transparent via-transparent to-panel/60' : 'bg-gradient-to-t from-panel via-transparent to-transparent'}`} />
+        {run.superseded && !run.fixture && (
+          <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-dim backdrop-blur">
+            First run · superseded
+          </span>
+        )}
         {run.fixture && (
           <span className="absolute left-4 top-4 rounded-full border border-focus/40 bg-black/70 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-focus backdrop-blur">
             Fixture · not a real run
@@ -89,7 +94,16 @@ function RunCard({ run, featured }: { run: RunSummary; featured: boolean }) {
         <p className="mt-1.5 truncate font-mono text-[13px] text-faint">
           {run.url ?? ''} {date && !isNaN(+date) ? `· ${date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}` : ''}
         </p>
-        {st?.before && (
+        {run.superseded && <p className="mt-3 text-[14px] leading-snug text-faint">{run.superseded}</p>}
+        {featured && !run.fixture && !run.superseded && (
+          <p className="relative z-10 mt-3 text-[15px] text-dim">
+            Try the app:{' '}
+            <a className="font-mono text-fg underline decoration-white/25 underline-offset-4" href="encore-baseline/">baseline</a>{' · '}
+            <a className="font-mono text-pass underline decoration-pass/40 underline-offset-4" href="encore-fixed/">fixed by this run</a>
+            <span className="text-faint"> (served by <code className="font-mono">pnpm demo</code>)</span>
+          </p>
+        )}
+                {st?.before && (
           <dl className="mt-6 grid grid-cols-3 gap-4">
             <div>
               <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-faint">Sighted</dt>

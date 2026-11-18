@@ -7,5 +7,4 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), runsPlugin()],
   server: { port: 4320, strictPort: true },
-  preview: { port: 4320, strictPort: true },
 });

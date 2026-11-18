@@ -69,8 +69,8 @@ simulator during provisioning (`apps/mobile/scripts/ensure-sim.mjs`); Kane then
 issues its own `simctl boot`, which errors on an already-booted device, and
 Kane treats it as fatal instead of proceeding.
 
-**Blind lane** (`runs/mobile-2026-11-18/kane-blind.stderr.log`), minutes later
-in the same job:
+**Blind lane** (`runs/mobile-2026-11-18/kane-blind.stderr.log`), 46 seconds later
+in the same job (sighted `stream_start` 14:22:42.754Z, blind 14:23:28.711Z):
 
 ```
 Ios toolchain
@@ -83,9 +83,32 @@ Mobile toolchain not ready (xcrun).
 device boot), so this looks like CoreSimulator left in a bad state after the
 405, rather than a persistent toolchain problem.
 
-**Next fix (untested — run budget exhausted):** shut the simulator down after
-provisioning (`xcrun simctl shutdown all`) so Kane performs its own boot, and
-verify `xcrun simctl` once more immediately before each Kane invocation.
+**Next fix (in the workflow, not yet run in CI):** shut the simulator down after
+provisioning and again between the two lanes (`xcrun simctl shutdown all`), so
+Kane always performs its own boot on a shut-down device. The workflow change is
+committed, but no workflow run has exercised it yet, so there is still no
+mobile `run_end`. Until one exists, treat mobile as not proven.
+
+## Evidence files
+
+All in [`runs/mobile-2026-11-18/`](../runs/mobile-2026-11-18/), copied from the
+Actions artifacts of the two runs named here:
+
+| File | From run | What it shows |
+|---|---|---|
+| `kane-sighted.stderr.log`, `kane-blind.stderr.log` | 44323245515 (iOS) | SimError 405, then `xcrun cannot run simctl` |
+| `kane-sighted.ndjson`, `kane-blind.ndjson` | 44323245515 (iOS) | Kane's stdout: `stream_start` and `recording_state` only, no `run_end` |
+| `exit-sighted.txt`, `exit-blind.txt` | 44323245515 (iOS) | Kane exit code 2 for both lanes |
+| `devices-simulator.jsonl`, `device.env`, `ci.txt` | 44323245515 (iOS) | device discovery and the resolved device |
+| `android-emulator-boot.log` | 44317373046 (Android) | `HVF error: HV_UNSUPPORTED` |
+| `lane.json` | — | our summary of the above |
+
+## CI status honesty
+
+Earlier versions of `mobile.yml` stored Kane's exit code and then ended the
+step with `exit 0`, so a failed mobile run showed as a green job. The workflow
+now ends with a step that fails the job when any lane's exit code is non-zero
+(after uploading the evidence).
 
 ## How to reproduce
 
