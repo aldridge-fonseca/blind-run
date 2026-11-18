@@ -12,14 +12,23 @@ import { axNodeToAnnouncement } from './parsers.js';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const debug = (message) => { if (process.env.BLINDRUN_DEBUG) process.stderr.write(`[chrome] ${message}\n`); };
 
-// Blocks real pointer input (keyboard-initiated clicks have detail === 0 and still pass) and paints the
-// whole page black. Kane's screenshots therefore really are black during a blind lane.
+// Blocks pointer input and paints the whole page black, so Kane's screenshots really are black during a
+// blind lane. What it does not hide: the DOM and the accessibility tree. Kane can still read those, as a
+// screen reader does. A click passes only when it is a keyboard activation: trusted, detail 0, and not
+// preceded by a pointer press. Script clicks (element.click()) are blocked too. Top-layer content
+// (modal <dialog>, popovers, fullscreen) is blacked out as well, since html::after cannot cover it.
 export const BLINDFOLD = `(() => {
   if (window.__blindrunBlindfold) return; window.__blindrunBlindfold = true;
-  const block = (e) => { if (e.isTrusted && (e.type !== 'click' || e.detail > 0)) { e.stopImmediatePropagation(); e.preventDefault(); } };
-  for (const t of ['pointerdown','pointerup','mousedown','mouseup','click','dblclick','contextmenu','wheel']) window.addEventListener(t, block, { capture: true, passive: false });
+  let pressed = -1e9;
+  const stop = (e) => { e.stopImmediatePropagation(); e.preventDefault(); };
+  const block = (e) => {
+    if (e.type === 'pointerdown' || e.type === 'mousedown') pressed = performance.now();
+    if (e.type === 'click' && e.isTrusted && e.detail === 0 && performance.now() - pressed > 1000) return;
+    stop(e);
+  };
+  for (const t of ['pointerdown','pointerup','mousedown','mouseup','click','auxclick','dblclick','contextmenu','wheel']) window.addEventListener(t, block, { capture: true, passive: false });
   const s = document.createElement('style');
-  s.textContent = 'html::after{content:"";position:fixed;inset:0;background:#000;z-index:2147483647;pointer-events:none}';
+  s.textContent = 'html::after{content:"";position:fixed;inset:0;background:#000;z-index:2147483647;pointer-events:none} :modal,:popover-open,:fullscreen{filter:brightness(0)!important} ::backdrop{background:#000!important}';
   const add = () => { const root = document.head || document.documentElement; if (!root) return false; if (!s.isConnected) root.appendChild(s); return true; };
   if (!add()) new MutationObserver((_, o) => { if (add()) o.disconnect(); }).observe(document, { childList: true, subtree: true });
 })();`;
@@ -34,7 +43,7 @@ const HOOKS = `(() => {
   const box = (n) => { const r = n.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; };
   addEventListener('focusin', (e) => {
     const n = e.target; if (!(n instanceof Element)) return;
-    const id = ++seq; nodes.set(id, n); if (nodes.size > 50) nodes.delete(nodes.keys().next().value);
+    const id = ++seq; nodes.set(id, n); if (nodes.size > 500) nodes.delete(nodes.keys().next().value);
     send({ kind: 'focus', id, rect: box(n), viewport: { width: innerWidth, height: innerHeight } });
   }, true);
   const LIVE = '[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"], [role="log"]';
@@ -126,6 +135,7 @@ export async function withRecordedChrome({ url, laneDir, blind, chromePath, fram
       if (targetInfo.type === 'page') prime(sessionId);
       else cdp.call('Runtime.runIfWaitingForDebugger', {}, sessionId).catch(() => {});
     });
+    cdp.on('Target.detachedFromTarget', ({ sessionId }) => sessions.delete(sessionId));
     cdp.on('Page.frameNavigated', ({ frame }, sessionId) => {
       if (!frame.parentId && sessions.has(sessionId)) sessions.get(sessionId).url = frame.url;
       debug(`navigated ${sessionId} ${frame.parentId ? '(child) ' : ''}${frame.url}`);
