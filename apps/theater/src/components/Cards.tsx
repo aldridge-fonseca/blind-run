@@ -96,7 +96,7 @@ export function End({ run, local }: { run: Run; local: number }) {
                   ))}
                 </div>
                 <span className={`flex h-9 shrink-0 items-center gap-2 self-start rounded-full px-4 text-[15px] font-semibold ${g.fixed ? 'bg-pass-soft text-pass' : g.unproven ? 'bg-focus/10 text-focus' : 'bg-white/5 text-dim'}`}>
-                  {g.fixed ? <><Check size={15} /> Fixed</> : g.unproven ? 'Not proven' : 'Open'}
+                  {g.fixed ? <><Check size={15} /> {g.legacy ? 'Audit: fixed' : 'Fixed'}</> : g.unproven ? 'Not proven' : 'Open'}
                 </span>
               </li>
             ))}
@@ -183,9 +183,9 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function groupBarriers(run: Run) {
   const o = outcome(run);
-  const map = new Map<string, { wcag: string; items: typeof o.barriers; fixed: boolean; unproven: boolean }>();
+  const map = new Map<string, { wcag: string; items: typeof o.barriers; fixed: boolean; unproven: boolean; legacy: boolean }>();
   for (const b of o.barriers) {
-    const g = map.get(b.wcag) ?? { wcag: b.wcag, items: [], fixed: true, unproven: false };
+    const g = map.get(b.wcag) ?? { wcag: b.wcag, items: [], fixed: true, unproven: false, legacy: !b.status };
     g.items.push(b);
     // Newer runs say per barrier whether Kane proved the fix; older ones only have the audit's `fixed`.
     g.fixed = g.fixed && (b.status ? b.status === 'fixed' : (b.fixed ?? o.blindFixed));

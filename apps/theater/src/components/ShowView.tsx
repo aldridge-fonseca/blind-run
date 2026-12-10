@@ -112,7 +112,7 @@ function ChapterRail({ show, t }: { show: Show; t: number }) {
         const active = t >= c.start && t < c.end;
         const tone = c.kind === 'verdict' ? 'bg-fail' : c.kind === 'race' && c.round > 1 ? 'bg-pass' : 'bg-fg';
         return (
-          <div key={c.id} className="min-w-0" style={{ flex: `${Math.max(c.end - c.start, 6000)} 1 0` }}>
+          <div key={c.id} style={{ flex: `${Math.max(c.end - c.start, 6000)} 1 0`, minWidth: 104 }}>
             <div className="h-[3px] overflow-hidden rounded-full bg-white/10">
               <div className={`h-full ${tone}`} style={{ width: `${p * 100}%`, opacity: active ? 1 : 0.5 }} />
             </div>
