@@ -1,0 +1,338 @@
+[
+  {
+    "file": "frames/00000.jpg",
+    "t": 0
+  },
+  {
+    "file": "frames/00002.jpg",
+    "t": 1423
+  },
+  {
+    "file": "frames/00004.jpg",
+    "t": 3256
+  },
+  {
+    "file": "frames/00006.jpg",
+    "t": 5056
+  },
+  {
+    "file": "frames/00008.jpg",
+    "t": 6972
+  },
+  {
+    "file": "frames/00010.jpg",
+    "t": 8839
+  },
+  {
+    "file": "frames/00012.jpg",
+    "t": 11006
+  },
+  {
+    "file": "frames/00014.jpg",
+    "t": 12856
+  },
+  {
+    "file": "frames/00016.jpg",
+    "t": 14739
+  },
+  {
+    "file": "frames/00018.jpg",
+    "t": 16589
+  },
+  {
+    "file": "frames/00020.jpg",
+    "t": 18489
+  },
+  {
+    "file": "frames/00022.jpg",
+    "t": 20405
+  },
+  {
+    "file": "frames/00024.jpg",
+    "t": 22305
+  },
+  {
+    "file": "frames/00026.jpg",
+    "t": 24155
+  },
+  {
+    "file": "frames/00028.jpg",
+    "t": 26005
+  },
+  {
+    "file": "frames/00030.jpg",
+    "t": 27838
+  },
+  {
+    "file": "frames/00032.jpg",
+    "t": 29722
+  },
+  {
+    "file": "frames/00034.jpg",
+    "t": 31605
+  },
+  {
+    "file": "frames/00036.jpg",
+    "t": 33505
+  },
+  {
+    "file": "frames/00038.jpg",
+    "t": 35355
+  },
+  {
+    "file": "frames/00040.jpg",
+    "t": 37155
+  },
+  {
+    "file": "frames/00042.jpg",
+    "t": 39071
+  },
+  {
+    "file": "frames/00044.jpg",
+    "t": 41088
+  },
+  {
+    "file": "frames/00046.jpg",
+    "t": 43071
+  },
+  {
+    "file": "frames/00048.jpg",
+    "t": 45071
+  },
+  {
+    "file": "frames/00050.jpg",
+    "t": 47088
+  },
+  {
+    "file": "frames/00052.jpg",
+    "t": 49104
+  },
+  {
+    "file": "frames/00054.jpg",
+    "t": 51137
+  },
+  {
+    "file": "frames/00056.jpg",
+    "t": 53021
+  },
+  {
+    "file": "frames/00058.jpg",
+    "t": 55004
+  },
+  {
+    "file": "frames/00060.jpg",
+    "t": 56970
+  },
+  {
+    "file": "frames/00062.jpg",
+    "t": 58987
+  },
+  {
+    "file": "frames/00064.jpg",
+    "t": 60937
+  },
+  {
+    "file": "frames/00066.jpg",
+    "t": 62937
+  },
+  {
+    "file": "frames/00068.jpg",
+    "t": 64920
+  },
+  {
+    "file": "frames/00070.jpg",
+    "t": 66987
+  },
+  {
+    "file": "frames/00072.jpg",
+    "t": 68803
+  },
+  {
+    "file": "frames/00074.jpg",
+    "t": 70637
+  },
+  {
+    "file": "frames/00076.jpg",
+    "t": 72453
+  },
+  {
+    "file": "frames/00078.jpg",
+    "t": 74320
+  },
+  {
+    "file": "frames/00080.jpg",
+    "t": 76303
+  },
+  {
+    "file": "frames/00082.jpg",
+    "t": 78103
+  },
+  {
+    "file": "frames/00084.jpg",
+    "t": 80036
+  },
+  {
+    "file": "frames/00086.jpg",
+    "t": 81953
+  },
+  {
+    "file": "frames/00088.jpg",
+    "t": 83919
+  },
+  {
+    "file": "frames/00090.jpg",
+    "t": 85886
+  },
+  {
+    "file": "frames/00092.jpg",
+    "t": 87869
+  },
+  {
+    "file": "frames/00094.jpg",
+    "t": 89769
+  },
+  {
+    "file": "frames/00096.jpg",
+    "t": 91786
+  },
+  {
+    "file": "frames/00098.jpg",
+    "t": 93736
+  },
+  {
+    "file": "frames/00100.jpg",
+    "t": 95736
+  },
+  {
+    "file": "frames/00102.jpg",
+    "t": 97736
+  },
+  {
+    "file": "frames/00104.jpg",
+    "t": 99552
+  },
+  {
+    "file": "frames/00106.jpg",
+    "t": 101402
+  },
+  {
+    "file": "frames/00108.jpg",
+    "t": 103402
+  },
+  {
+    "file": "frames/00110.jpg",
+    "t": 105419
+  },
+  {
+    "file": "frames/00112.jpg",
+    "t": 107418
+  },
+  {
+    "file": "frames/00114.jpg",
+    "t": 109485
+  },
+  {
+    "file": "frames/00116.jpg",
+    "t": 111368
+  },
+  {
+    "file": "frames/00118.jpg",
+    "t": 113252
+  },
+  {
+    "file": "frames/00120.jpg",
+    "t": 115118
+  },
+  {
+    "file": "frames/00122.jpg",
+    "t": 117001
+  },
+  {
+    "file": "frames/00124.jpg",
+    "t": 118868
+  },
+  {
+    "file": "frames/00126.jpg",
+    "t": 120735
+  },
+  {
+    "file": "frames/00128.jpg",
+    "t": 122785
+  },
+  {
+    "file": "frames/00130.jpg",
+    "t": 124668
+  },
+  {
+    "file": "frames/00132.jpg",
+    "t": 126601
+  },
+  {
+    "file": "frames/00134.jpg",
+    "t": 128534
+  },
+  {
+    "file": "frames/00136.jpg",
+    "t": 130418
+  },
+  {
+    "file": "frames/00138.jpg",
+    "t": 132301
+  },
+  {
+    "file": "frames/00140.jpg",
+    "t": 134184
+  },
+  {
+    "file": "frames/00142.jpg",
+    "t": 136101
+  },
+  {
+    "file": "frames/00144.jpg",
+    "t": 138001
+  },
+  {
+    "file": "frames/00146.jpg",
+    "t": 139884
+  },
+  {
+    "file": "frames/00148.jpg",
+    "t": 141767
+  },
+  {
+    "file": "frames/00150.jpg",
+    "t": 143650
+  },
+  {
+    "file": "frames/00152.jpg",
+    "t": 145500
+  },
+  {
+    "file": "frames/00154.jpg",
+    "t": 147350
+  },
+  {
+    "file": "frames/00156.jpg",
+    "t": 149300
+  },
+  {
+    "file": "frames/00158.jpg",
+    "t": 151167
+  },
+  {
+    "file": "frames/00160.jpg",
+    "t": 153067
+  },
+  {
+    "file": "frames/00162.jpg",
+    "t": 154900
+  },
+  {
+    "file": "frames/00164.jpg",
+    "t": 156750
+  },
+  {
+    "file": "frames/00166.jpg",
+    "t": 158716
+  }
+]

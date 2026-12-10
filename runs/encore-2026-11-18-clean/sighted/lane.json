@@ -1,0 +1,28 @@
+{
+  "lane": "sighted",
+  "status": "passed",
+  "resultCode": 100,
+  "reasonCode": "success.complete",
+  "durationMs": 158183,
+  "kaneDurationMs": 151600,
+  "steps": 24,
+  "credits": 40.872,
+  "verdict": null,
+  "reason": "Objective completed",
+  "oneLiner": "booked two Row F seats for Friday’s show on the ticket booking site",
+  "testUrl": "https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QP4HPYTCVVZW0AV3V72MBW/dashboard/share/US_FL0EAPNJAFTU7D2X4U4DZ8BULRO722WV32S2N89NIBZF3ZVA7Z8KRI3GQP2VL7D7?type=summary&agentView=true&fqdn=summary-page",
+  "startedAt": "2026-11-18T15:59:16.648Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "objective": "Book 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\".",
+  "params": {
+    "maxSteps": 40,
+    "timeout": 900,
+    "assertionMode": "dom",
+    "bugDetection": "continue"
+  },
+  "exitCode": 0,
+  "kaneVersion": "0.10.6"
+}

@@ -1,0 +1,52 @@
+{
+  "lane": "blind",
+  "status": "failed",
+  "resultCode": 750,
+  "reasonCode": "assertion_error.step_not_achievable",
+  "durationMs": 388000,
+  "kaneDurationMs": 388000,
+  "steps": 64,
+  "credits": 84.157,
+  "verdict": {
+    "confirmed": false,
+    "status": "broken",
+    "family": "automation_bug",
+    "category": "agent_misstep",
+    "category_proposal": "",
+    "severity": "major",
+    "root_cause": "The automation did not establish that both Seats 14 and 15 were selected before it continued through checkout. The available trace shows keyboard presses but no evidence of a successful selection of Seat 14.",
+    "agent_fault_assessment": "The agent's actions are the most likely cause: it proceeded through several Enter actions and reached checkout without verifying the required two-seat selection using page text. Nothing in the supplied actions, screenshots, console output, or network activity proves that the application ignored a correct request to select both seats.",
+    "bug_title": "Automation completed checkout with only one selected seat",
+    "signals": [],
+    "confidence": 0.9,
+    "suggestion": "Update the run to read back the selected-seat summary after each keyboard selection and stop before checkout unless it explicitly says Row F, Seats 14–15.",
+    "one_liner": "The run checked out with Seat 15 only, so its final confirmation could not meet the two-seat requirement.",
+    "relevant_steps": [
+      39,
+      44,
+      46,
+      50,
+      63
+    ],
+    "culprit_step": "0-63",
+    "credits_consumed": 4.727449999999999,
+    "mode": "terminal"
+  },
+  "reason": "Confirmation shows only Row F Seat 15, not the required seats 14–15.",
+  "oneLiner": "The run checked out with Seat 15 only, so its final confirmation could not meet the two-seat requirement.",
+  "testUrl": "https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QQ2HVGYVDEW6NME89DTJJ9/dashboard/share/US_BTLYZYRVFICBAQ2FKYLD2PQT7LGKT1ATM2XB91STOGHM9UF3ZNTWPKWSC1XFYQH0?type=summary&agentView=true&fqdn=summary-page",
+  "startedAt": "2026-11-18T16:15:39.973Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "objective": "You are a blind user who navigates with the keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys).\nThe mouse does not work and the screen is black.\nBook 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify, by reading the page text as a screen reader would, that the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\".",
+  "params": {
+    "maxSteps": 100,
+    "timeout": 900,
+    "assertionMode": "dom",
+    "bugDetection": "continue"
+  },
+  "exitCode": 1,
+  "kaneVersion": "0.10.6"
+}

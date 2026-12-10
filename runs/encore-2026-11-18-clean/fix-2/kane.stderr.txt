@@ -1,0 +1,5 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+Running on: Desktop · Chrome
+evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s)
+evidence: view locally with `kane-cli evidence serve /home/aldridge/.testmuai/kaneai/sessions/0d811106-2589-4d53-ac71-7c30cf0dbcaa/evidence/26d75900-f5aa-4052-86e2-7779efa4ff01.evidence`

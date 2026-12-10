@@ -1,0 +1,53 @@
+diff --git a/apps/encore/src/components/DateCarousel.tsx b/apps/encore/src/components/DateCarousel.tsx
+index e2b1907..0bfc8ff 100644
+--- a/apps/encore/src/components/DateCarousel.tsx
++++ b/apps/encore/src/components/DateCarousel.tsx
+@@ -70,11 +70,15 @@ export default function DateCarousel({ value, onChange }: Props) {
+           const active = d.id === value;
+           const soldOut = d.availability === 'soldout';
+           return (
+-            <div
++            <button
++              type="button"
+               key={d.id}
++              disabled={soldOut}
++              aria-pressed={active}
++              aria-label={`${d.weekday} ${d.day} ${d.month}, ${d.time}, ${badge[d.availability].label}${d.note ? `, ${d.note}` : ''}`}
+               data-testid={`date-${d.id}`}
+               data-date={d.id}
+-              className={`date-card relative flex w-[132px] shrink-0 cursor-pointer flex-col rounded-[20px] border border-white/[0.09] bg-white/[0.025] px-4 pb-4 pt-3.5 sm:w-[148px] ${
++              className={`date-card relative flex w-[132px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white shrink-0 cursor-pointer flex-col rounded-[20px] border border-white/[0.09] bg-white/[0.025] px-4 pb-4 pt-3.5 sm:w-[148px] ${
+                 active ? 'is-active' : ''
+               } ${soldOut ? 'is-soldout cursor-not-allowed opacity-45' : ''}`}
+               onClick={() => {
+@@ -103,7 +107,7 @@ export default function DateCarousel({ value, onChange }: Props) {
+               </div>
+               <div className="mt-3 text-[12.5px] text-mist">{d.time}</div>
+               <div className={`mt-0.5 text-[12px] font-medium ${badge[d.availability].cls}`}>{badge[d.availability].label}</div>
+-            </div>
++            </button>
+           );
+         })}
+       </div>
+diff --git a/apps/encore/src/components/SeatMap.tsx b/apps/encore/src/components/SeatMap.tsx
+index eb37fff..e74da70 100644
+--- a/apps/encore/src/components/SeatMap.tsx
++++ b/apps/encore/src/components/SeatMap.tsx
+@@ -118,6 +118,17 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
+               data-seat={seat.id}
+               className={`seat ${cls}`}
+               style={{ left: pctX(x), top: pctY(y), width: pctX(SEAT_SIZE), ['--tier' as string]: seat.tier.color, ['--rot' as string]: `${rot}deg` }}
++              role="button"
++              tabIndex={seat.sold || locked ? -1 : 0}
++              aria-disabled={seat.sold || locked}
++              aria-pressed={isSel}
++              aria-label={`Row ${seat.row}, Seat ${seat.number}, ${seat.sold ? 'unavailable' : seat.tier.name}`}
++              onKeyDown={(e) => {
++                if (e.key === 'Enter' || e.key === ' ') {
++                  e.preventDefault();
++                  if (!seat.sold && !locked) onToggle(seat);
++                }
++              }}
+               onClick={() => !seat.sold && !locked && onToggle(seat)}
+               onMouseEnter={() => setHover(seat)}
+             >
