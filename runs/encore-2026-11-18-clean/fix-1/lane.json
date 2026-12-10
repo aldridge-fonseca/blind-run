@@ -1,0 +1,50 @@
+{
+  "lane": "blind",
+  "status": "failed",
+  "resultCode": 750,
+  "reasonCode": "assertion_error.step_not_achievable",
+  "durationMs": 286900,
+  "kaneDurationMs": 286900,
+  "steps": 91,
+  "credits": 42.808,
+  "verdict": {
+    "confirmed": false,
+    "status": "broken",
+    "family": "automation_bug",
+    "category": "agent_misstep",
+    "category_proposal": "",
+    "severity": "minor",
+    "root_cause": "The automation spent its remaining keyboard actions navigating additional seats, ending at Row I seat 2 instead of proceeding to Checkout. The evidence shows it had already planned actions for Row F seats 14 and 15, then planned further actions beginning with Row G seats.",
+    "agent_fault_assessment": "The agent caused the outcome by continuing a long keyboard-navigation sequence through extra seat controls rather than confirming the requested seats and moving directly to Checkout. There is no cited product error, rejected valid action, network failure, or page contradiction showing that the application prevented completion.",
+    "bug_title": "Seat-selection navigation exhausted the action budget",
+    "signals": [],
+    "confidence": 0.9,
+    "suggestion": "After selecting Row F seats 14 and 15, stop traversing the seat grid, verify the selection, and use the shortest available keyboard route to Checkout. Budget enough actions for the full keyboard-only path.",
+    "one_liner": "The run did not reach checkout because it kept moving through seat controls after targeting the requested Row F seats.",
+    "relevant_steps": [
+      69,
+      73,
+      90
+    ],
+    "culprit_step": "0-90",
+    "credits_consumed": 4.88765,
+    "mode": "terminal"
+  },
+  "reason": "Keyboard focus is at Row I seat 2, with insufficient action budget to tab through remaining seats to Checkout.",
+  "oneLiner": "The run did not reach checkout because it kept moving through seat controls after targeting the requested Row F seats.",
+  "testUrl": "https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QPF11NEA1106Q9JQXQV19B/dashboard/share/US_ROYLPQUG72A2BJ30YY8PRIMMV1DLL8GNZBMHCE64Y9H0SBSF6B4K5P0512F24KEX?type=summary&agentView=true&fqdn=summary-page",
+  "startedAt": "2026-11-18T16:05:00.226Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "objective": "You are a blind user who navigates with the keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys).\nThe mouse does not work and the screen is black.\nBook 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify, by reading the page text as a screen reader would, that the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\".",
+  "params": {
+    "maxSteps": 100,
+    "timeout": 900,
+    "assertionMode": "dom",
+    "bugDetection": "continue"
+  },
+  "exitCode": 1,
+  "kaneVersion": "0.10.6"
+}

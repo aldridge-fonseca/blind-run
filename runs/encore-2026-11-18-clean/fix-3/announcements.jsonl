@@ -1,0 +1,58 @@
+{"text":"Aurora Vale · Neon Tides Tour · Encore, document","role":"document","name":"Aurora Vale · Neon Tides Tour · Encore","states":[],"source":"focus","t":11403}
+{"text":"encore, link","role":"link","name":"encore","states":[],"tag":"a","source":"focus","rect":{"x":312,"y":23,"w":112,"h":32},"t":23560}
+{"text":"Discover, link","role":"link","name":"Discover","states":[],"tag":"a","source":"focus","rect":{"x":710,"y":28,"w":58,"h":21},"t":36469}
+{"text":"Venues, link","role":"link","name":"Venues","states":[],"tag":"a","source":"focus","rect":{"x":800,"y":28,"w":49,"h":21},"t":37799}
+{"text":"Artists, link","role":"link","name":"Artists","states":[],"tag":"a","source":"focus","rect":{"x":882,"y":28,"w":42,"h":21},"t":38975}
+{"text":"My tickets, link","role":"link","name":"My tickets","states":[],"tag":"a","source":"focus","rect":{"x":956,"y":28,"w":68,"h":21},"t":40190}
+{"text":"Get tickets, link","role":"link","name":"Get tickets","states":[],"tag":"a","source":"focus","rect":{"x":312,"y":773,"w":134,"h":51},"t":41380}
+{"text":"Watch the trailer, link","role":"link","name":"Watch the trailer","states":[],"tag":"a","source":"focus","rect":{"x":462,"y":768,"w":188,"h":60},"t":42573}
+{"text":"Wed 19 Nov, 8:00 PM, Few left, button, not pressed","role":"button","name":"Wed 19 Nov, 8:00 PM, Few left","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":376,"y":1009,"w":148,"h":145},"t":43781}
+{"text":"Thu 20 Nov, 8:00 PM, Selling fast, button, not pressed","role":"button","name":"Thu 20 Nov, 8:00 PM, Selling fast","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":536,"y":935,"w":148,"h":145},"t":45008}
+{"text":"Fri 21 Nov, 8:00 PM, Selling fast, Opening, button, not pressed","role":"button","name":"Fri 21 Nov, 8:00 PM, Selling fast, Opening","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":696,"y":935,"w":148,"h":145},"t":53741}
+{"text":"Sun 23 Nov, 7:00 PM, Available, button, not pressed","role":"button","name":"Sun 23 Nov, 7:00 PM, Available","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":1016,"y":935,"w":148,"h":149},"t":70910}
+{"text":"Tue 25 Nov, 8:00 PM, Available, button, not pressed","role":"button","name":"Tue 25 Nov, 8:00 PM, Available","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":1176,"y":932,"w":148,"h":149},"t":72143}
+{"text":"Wed 26 Nov, 8:00 PM, Available, button, not pressed","role":"button","name":"Wed 26 Nov, 8:00 PM, Available","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":1336,"y":932,"w":148,"h":149},"t":73398}
+{"text":"Fri 28 Nov, 8:00 PM, Few left, button, not pressed","role":"button","name":"Fri 28 Nov, 8:00 PM, Few left","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":1496,"y":932,"w":148,"h":149},"t":74615}
+{"text":"Sat 29 Nov, 8:00 PM, Few left, Finale, button, not pressed","role":"button","name":"Sat 29 Nov, 8:00 PM, Few left, Finale","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":1396,"y":932,"w":148,"h":149},"t":75834}
+{"text":"Row A, Seat 4, Front Stage, button, not pressed","role":"button","name":"Row A, Seat 4, Front Stage","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":481,"y":1396,"w":24,"h":24},"t":77058}
+{"text":"Row B, Seat 6, Front Stage, button, not pressed","role":"button","name":"Row B, Seat 6, Front Stage","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":531,"y":572,"w":23,"h":23},"t":78283}
+{"text":"Row C, Seat 1, Front Stage, button, not pressed","role":"button","name":"Row C, Seat 1, Front Stage","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":395,"y":588,"w":24,"h":24},"t":79515}
+{"text":"Row D, Seat 2, Orchestra, button, not pressed","role":"button","name":"Row D, Seat 2, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":418,"y":630,"w":24,"h":24},"t":92929}
+{"text":"Row E, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row E, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":387,"y":662,"w":24,"h":24},"t":94157}
+{"text":"Row F, Seat 14, Orchestra, button, not pressed","role":"button","name":"Row F, Seat 14, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":775,"y":732,"w":21,"h":21},"t":95405}
+{"text":"Row G, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row G, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":379,"y":736,"w":24,"h":24},"t":96647}
+{"text":"Row H, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row H, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":375,"y":773,"w":24,"h":24},"t":97881}
+{"text":"Row I, Seat 2, Mezzanine, button, not pressed","role":"button","name":"Row I, Seat 2, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":400,"y":815,"w":24,"h":24},"t":99131}
+{"text":"Row J, Seat 3, Mezzanine, button, not pressed","role":"button","name":"Row J, Seat 3, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":425,"y":856,"w":24,"h":24},"t":100359}
+{"text":"Row K, Seat 3, Mezzanine, button, not pressed","role":"button","name":"Row K, Seat 3, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":422,"y":893,"w":24,"h":24},"t":101608}
+{"text":"Row J, Seat 3, Mezzanine, button, not pressed","role":"button","name":"Row J, Seat 3, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":425,"y":856,"w":24,"h":24},"t":114881}
+{"text":"Row I, Seat 2, Mezzanine, button, not pressed","role":"button","name":"Row I, Seat 2, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":400,"y":815,"w":24,"h":24},"t":116076}
+{"text":"Row H, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row H, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":375,"y":773,"w":24,"h":24},"t":117305}
+{"text":"Row G, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row G, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":379,"y":736,"w":24,"h":24},"t":118552}
+{"text":"Row F, Seat 14, Orchestra, button, not pressed","role":"button","name":"Row F, Seat 14, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":775,"y":732,"w":21,"h":21},"t":119829}
+{"text":"Row E, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row E, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":387,"y":662,"w":24,"h":24},"t":121091}
+{"text":"Row D, Seat 2, Orchestra, button, not pressed","role":"button","name":"Row D, Seat 2, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":418,"y":630,"w":24,"h":24},"t":122372}
+{"text":"Row C, Seat 1, Front Stage, button, not pressed","role":"button","name":"Row C, Seat 1, Front Stage","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":395,"y":588,"w":24,"h":24},"t":123618}
+{"text":"Row D, Seat 2, Orchestra, button, not pressed","role":"button","name":"Row D, Seat 2, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":418,"y":630,"w":24,"h":24},"t":138205}
+{"text":"Row E, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row E, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":387,"y":662,"w":24,"h":24},"t":139464}
+{"text":"Row F, Seat 14, Orchestra, button, not pressed","role":"button","name":"Row F, Seat 14, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":775,"y":732,"w":21,"h":21},"t":140715}
+{"text":"Row F, Seat 15, Orchestra, button, not pressed","role":"button","name":"Row F, Seat 15, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":802,"y":731,"w":22,"h":22},"t":151161}
+{"text":"Row F, Seat 14, Orchestra, button, not pressed","role":"button","name":"Row F, Seat 14, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":775,"y":732,"w":21,"h":21},"t":162346}
+{"text":"Row F, Seat 15, Orchestra, button, not pressed","role":"button","name":"Row F, Seat 15, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":802,"y":731,"w":22,"h":22},"t":172161}
+{"text":"Row G, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row G, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":379,"y":736,"w":24,"h":24},"t":187899}
+{"text":"Row H, Seat 1, Orchestra, button, not pressed","role":"button","name":"Row H, Seat 1, Orchestra","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":375,"y":773,"w":24,"h":24},"t":201976}
+{"text":"Row I, Seat 2, Mezzanine, button, not pressed","role":"button","name":"Row I, Seat 2, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":400,"y":815,"w":24,"h":24},"t":203218}
+{"text":"Row J, Seat 3, Mezzanine, button, not pressed","role":"button","name":"Row J, Seat 3, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":425,"y":856,"w":24,"h":24},"t":204479}
+{"text":"Row K, Seat 3, Mezzanine, button, not pressed","role":"button","name":"Row K, Seat 3, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":422,"y":893,"w":24,"h":24},"t":205696}
+{"text":"Row L, Seat 1, Mezzanine, button, not pressed","role":"button","name":"Row L, Seat 1, Mezzanine","states":["not pressed"],"tag":"div","source":"focus","rect":{"x":360,"y":920,"w":24,"h":24},"t":207000}
+{"text":"button","role":"button","name":"","states":[],"tag":"button","source":"focus","rect":{"x":1538,"y":543,"w":40,"h":40},"t":208261}
+{"text":"Remove seat F15, button","role":"button","name":"Remove seat F15","states":[],"tag":"button","source":"focus","rect":{"x":1546,"y":682,"w":24,"h":24},"t":215598}
+{"text":"Checkout, button","role":"button","name":"Checkout","states":[],"tag":"button","source":"focus","rect":{"x":1233,"y":891,"w":350,"h":56},"t":225274}
+{"text":"Checkout, button","role":"button","name":"Checkout","states":[],"tag":"button","source":"focus","rect":{"x":1233,"y":891,"w":350,"h":56},"t":239161}
+{"text":"Full name, edit, Alex Rivera","role":"edit","name":"Full name","states":[],"tag":"input","source":"focus","rect":{"x":873,"y":377,"w":514,"h":51},"t":263869}
+{"text":"Email for your tickets, edit, alex@example.com","role":"edit","name":"Email for your tickets","states":[],"tag":"input","source":"focus","rect":{"x":873,"y":469,"w":514,"h":51},"t":265436}
+{"text":"Card number, edit, blank","role":"edit","name":"Card number","states":[],"tag":"input","source":"focus","rect":{"x":874,"y":578,"w":512,"h":51},"t":267007}
+{"text":"MM / YY, edit, blank","role":"edit","name":"MM / YY","states":[],"tag":"input","source":"focus","rect":{"x":874,"y":628,"w":256,"h":51},"t":269693}
+{"text":"CVC, edit, blank","role":"edit","name":"CVC","states":[],"tag":"input","source":"focus","rect":{"x":1130,"y":628,"w":256,"h":51},"t":271587}
+{"text":"Pay $141.50, button","role":"button","name":"Pay $141.50","states":[],"tag":"button","source":"focus","rect":{"x":873,"y":732,"w":514,"h":56},"t":273155}
+{"text":"Back to event, button","role":"button","name":"Back to event","states":[],"tag":"button","source":"focus","rect":{"x":965,"y":789,"w":141,"h":47},"t":301338}

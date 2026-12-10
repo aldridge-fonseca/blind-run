@@ -1,0 +1,72 @@
+diff --git a/apps/encore/src/components/SeatMap.tsx b/apps/encore/src/components/SeatMap.tsx
+index e74da70..f5a6bfb 100644
+--- a/apps/encore/src/components/SeatMap.tsx
++++ b/apps/encore/src/components/SeatMap.tsx
+@@ -1,4 +1,4 @@
+-import { useMemo, useState, type CSSProperties } from 'react';
++import { useMemo, useRef, useState, type CSSProperties } from 'react';
+ import { AISLES_AFTER, ROWS, SEATS_PER_ROW, TIERS, money, sectionForSeat, type Seat } from '../lib/event';
+ 
+ // Layout in abstract "seat units"; everything is positioned in percentages so the map scales fluidly.
+@@ -41,6 +41,35 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
+     [seats],
+   );
+   const hoverPos = hover ? place(ROWS.indexOf(hover.row), hover.number) : null;
++  const mapRef = useRef<HTMLDivElement>(null);
++  const [activeId, setActiveId] = useState<string | null>(null);
++  const open = useMemo(() => seats.filter((s) => !s.sold), [seats]);
++  const tabStop = open.find((s) => s.id === activeId)?.id ?? open[0]?.id ?? null;
++
++  const moveFocus = (from: Seat, key: string): boolean => {
++    const rowIdx = ROWS.indexOf(from.row);
++    let target: Seat | undefined;
++    if (key === 'ArrowRight' || key === 'ArrowLeft') {
++      const dir = key === 'ArrowRight' ? 1 : -1;
++      target = open
++        .filter((s) => s.row === from.row && (s.number - from.number) * dir > 0)
++        .sort((a, b) => (a.number - b.number) * dir)[0];
++    } else if (key === 'ArrowDown' || key === 'ArrowUp') {
++      const dir = key === 'ArrowDown' ? 1 : -1;
++      for (let r = rowIdx + dir; r >= 0 && r < ROWS.length && !target; r += dir) {
++        target = open
++          .filter((s) => s.row === ROWS[r])
++          .sort((a, b) => Math.abs(a.number - from.number) - Math.abs(b.number - from.number))[0];
++      }
++    } else if (key === 'Home' || key === 'End') {
++      const inRow = open.filter((s) => s.row === from.row).sort((a, b) => a.number - b.number);
++      target = key === 'Home' ? inRow[0] : inRow[inRow.length - 1];
++    }
++    if (!target) return false;
++    setActiveId(target.id);
++    mapRef.current?.querySelector<HTMLElement>(`[data-seat="${target.id}"]`)?.focus();
++    return true;
++  };
+ 
+   return (
+     <div className="relative">
+@@ -48,6 +77,7 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
+         className={`seat-map relative w-full select-none ${locked ? 'is-locked' : ''}`}
+         style={{ aspectRatio: `${W} / ${H}` }}
+         data-testid="seat-map"
++        ref={mapRef}
+         onMouseLeave={() => setHover(null)}
+       >
+         {/* stage */}
+@@ -119,11 +149,16 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
+               className={`seat ${cls}`}
+               style={{ left: pctX(x), top: pctY(y), width: pctX(SEAT_SIZE), ['--tier' as string]: seat.tier.color, ['--rot' as string]: `${rot}deg` }}
+               role="button"
+-              tabIndex={seat.sold || locked ? -1 : 0}
++              tabIndex={seat.sold || locked ? -1 : seat.id === tabStop ? 0 : -1}
+               aria-disabled={seat.sold || locked}
+               aria-pressed={isSel}
+               aria-label={`Row ${seat.row}, Seat ${seat.number}, ${seat.sold ? 'unavailable' : seat.tier.name}`}
++              onFocus={() => !seat.sold && !locked && setActiveId(seat.id)}
+               onKeyDown={(e) => {
++                if (!locked && moveFocus(seat, e.key)) {
++                  e.preventDefault();
++                  return;
++                }
+                 if (e.key === 'Enter' || e.key === ' ') {
+                   e.preventDefault();
+                   if (!seat.sold && !locked) onToggle(seat);

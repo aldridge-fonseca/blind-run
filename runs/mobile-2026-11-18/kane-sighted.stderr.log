@@ -1,0 +1,6 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+booting iPhone 16 Pro…
+Could not boot iPhone 16 Pro: Device boot failed
+An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):
+Unable to boot device in current state: Booted

@@ -1,0 +1,144 @@
+{
+  "mode": "explore",
+  "url": "http://127.0.0.1:4310/",
+  "prompt": "Explore the booking flow with the keyboard and note accessibility problems",
+  "args": [
+    "explore",
+    "run",
+    "--url",
+    "http://127.0.0.1:4310/",
+    "--prompt",
+    "Explore the booking flow with the keyboard and note accessibility problems",
+    "--max-leases",
+    "3",
+    "--local-orchestration",
+    "--browser",
+    "local",
+    "--headless",
+    "--policy",
+    "read_only",
+    "--no-recheck",
+    "--agent",
+    "--project",
+    "01M7QHXQB1AXR898JWPSKBWHP9"
+  ],
+  "exitCode": 0,
+  "durationMs": 121890,
+  "done": {
+    "type": "done",
+    "state": "stopped",
+    "remark": {
+      "code": "budget",
+      "message": "the run's budget ran out (budget_leases)"
+    },
+    "exit_code": 0,
+    "exploration_id": "01a1ef1f-04bc-720d-8fde-da04eeb47e8a",
+    "run_id": "01a1ef60-690c-7b77-8ee6-33bb024ba812",
+    "committed": 3,
+    "pending": 0,
+    "last_seq": 3,
+    "stop_reason": "budget_leases",
+    "complete": false,
+    "run_dir": "/home/aldridge/.testmuai/kaneai/explorations/01a1ef1f-04bc-720d-8fde-da04eeb47e8a/runs/01a1ef60-690c-7b77-8ee6-33bb024ba812",
+    "teardown": {
+      "pid": null,
+      "contexts": 1,
+      "pages": [
+        "127.0.0.1:4310/"
+      ]
+    },
+    "credits": {
+      "total": 14.29679,
+      "calls": 19,
+      "by_node": {
+        "page_observer": 0.43363000000000007,
+        "reasoning/v2": 13.368260000000001,
+        "popup_prefs/read": 0.4949
+      },
+      "by_phase": {
+        "walk": 13.801889999999998,
+        "popup_prefs": 0.4949
+      },
+      "request_ids": [
+        "787bc2db-ad04-488b-ab8b-5a77ce0d044b",
+        "a7f9e88b-80bf-4275-82b9-61da82aa840a",
+        "4a71e321-486c-421b-a83d-bf21e57e845e",
+        "511c25b1-38c6-4523-94d7-99f23d121cee",
+        "94c75074-f9ee-4e9d-9e95-dd1ae547a1fa",
+        "b5c10301-b260-42a9-94ee-56ffb71ecb29",
+        "f9f0613e-2e45-4a70-9d7c-73a3b0721ea7",
+        "d832dd13-a4a5-4877-8c96-54cea4208403",
+        "4c070272-9534-4d7c-87c4-2264d118b0d0",
+        "3abae8fb-77c9-4197-911d-ece89115eb8a",
+        "d301ee66-ab4e-4f26-8499-e007ce173931",
+        "43f363a3-9260-47d9-8798-f9417c1436df",
+        "d871a0a6-4cc5-4236-bec1-a113974e81f4",
+        "60e6d195-d7a3-4175-9ada-e49223801e27",
+        "8d45a546-9cd2-4acb-a709-e33469512ccb",
+        "652184c4-44e2-4c7f-bd93-fa2d04f6a077",
+        "f31cc4f2-a0be-441f-897d-7b774d53ac4c",
+        "daddb64b-78b5-4604-9bca-401f97ac9d39",
+        "982af55d-d35e-4eb6-9e2c-7b99fb73a102"
+      ]
+    },
+    "credits_consumed": 10.674025,
+    "parallelism": {
+      "max_parallel": 1,
+      "peak": 1,
+      "average": 0.954,
+      "opened": 1
+    },
+    "v": 1,
+    "ts": "2026-11-18T15:59:15.097Z"
+  },
+  "findings": [
+    {
+      "id": "1a094898143b2c85395701c77f683623522c17e91a2d16e4660788bdacc49480",
+      "kind": "accessibility",
+      "severity": "high",
+      "title": "Buttons must have discernible text (2 elements on 127.0.0.1:4310/)",
+      "description": "On 127.0.0.1:4310/, 2 elements break the rule button-name.",
+      "axeRule": "button-name",
+      "recommendation": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+      "confirmed": false
+    },
+    {
+      "id": "1f898cc42c6171f20cb8cd5911cce98a9fb6efa14442805d2d7efdc99805b246",
+      "kind": "accessibility",
+      "severity": "medium",
+      "title": "Elements must meet minimum color contrast ratio thresholds (14 elements on 127.0.0.1:4310/)",
+      "description": "On 127.0.0.1:4310/, 14 elements break the rule color-contrast.",
+      "axeRule": "color-contrast",
+      "recommendation": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+      "confirmed": false
+    },
+    {
+      "id": "c28ab2063044a75b7892738701eeb5e524688484534013c0dcf14d37bef90b0e",
+      "kind": "accessibility",
+      "severity": "medium",
+      "title": "Scrollable region must have keyboard access (1 element on 127.0.0.1:4310/)",
+      "description": "On 127.0.0.1:4310/, 1 element breaks the rule scrollable-region-focusable.",
+      "axeRule": "scrollable-region-focusable",
+      "recommendation": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI",
+      "confirmed": false
+    }
+  ],
+  "credits": 14.29679,
+  "recordTypes": [
+    "stream_start",
+    "explore_run_started",
+    "explore_start",
+    "run_start",
+    "lease_start",
+    "lease_step",
+    "step_event",
+    "step_start",
+    "step_end",
+    "lease_end",
+    "map_delta",
+    "progress",
+    "delta_committed",
+    "explore_end",
+    "done"
+  ]
+}

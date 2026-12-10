@@ -9,17 +9,27 @@ import { CdpConnection } from './cdp.js';
 
 export const ENCORE = {
   name: 'Encore',
-  tag: 'encore-baseline',
+  // Commit a1dbe72 is the comment-free baseline used by the strict committed run.
+  // It is referenced by hash rather than a mutable or unpushed tag.
+  baselineCommit: 'a1dbe7294c8935e4165bf44288061ad0f77f1beb',
   appPath: 'apps/encore',
   task: "Book 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.",
   expect: "You're going! Order #ENC-4821 · Row F · Seats 14–15",
+  // `blocksTask`: the blind task cannot pass while this barrier is present, so a blind pass is Kane evidence it is gone.
+  // `condition`: what Kane's --analyzer-only judge checks, on a page driven to checkout (see PREPARE).
   barriers: [
-    { id: 'B1', wcag: '2.1.1', title: 'Seat map seats are click-only <div>s', words: /seats?\b.{0,60}(focus|keyboard|tab|div|reach)|(focus|keyboard|tab|reach).{0,60}\bseats?\b/i },
-    { id: 'B2', wcag: '4.1.2', axe: 'button-name', title: 'Ticket quantity − / + buttons have no accessible name', words: /(quantity|ticket|plus|minus|\+|−).{0,40}(no|missing|without|unlabel{1,2}ed).{0,20}(name|label)|unlabel{1,2}ed (quantity|plus|minus|\+)/i },
-    { id: 'B3', wcag: '2.1.1', axe: 'scrollable-region-focusable', title: 'Date picker is a mouse-only carousel of <div>s', words: /(date|friday|night|show|carousel).{0,60}(focus|keyboard|tab|div|reach)|(focus|keyboard|tab|reach).{0,60}(date|friday|night|carousel)/i },
-    { id: 'B4', wcag: '2.4.3', title: 'Checkout modal does not take focus; close button unlabeled', words: /modal|dialog|checkout (window|overlay)|focus (did not|does not) move/i },
-    { id: 'B5', wcag: '1.3.1', title: 'Card fields are labelled by placeholder only', words: /card (number|field)|expiry|cvc|placeholder|label/i },
-    { id: 'B6', wcag: '1.4.3', axe: 'color-contrast', title: 'Tier prices are low-contrast text', words: /contrast/i },
+    { id: 'B1', wcag: '2.1.1', title: 'Seat map seats are click-only <div>s', blocksTask: true, words: /seats?\b.{0,60}(focus|keyboard|tab|div|reach)|(focus|keyboard|tab|reach).{0,60}\bseats?\b/i,
+      condition: "In the 'Pick your seats' seat map, every seat is exposed as a control with an accessible name that includes its row and seat number (such as 'Row F, Seat 14' or 'F14'), and at least one seat can be reached with the Tab key (a native button, or tabindex 0; a roving-tabindex grid where one seat has tabindex 0 counts)." },
+    { id: 'B2', wcag: '4.1.2', title: 'Ticket quantity − / + buttons have no accessible name', words: /(quantity|ticket|plus|minus|\+|−).{0,40}(no|missing|without|unlabel{1,2}ed).{0,20}(name|label)|unlabel{1,2}ed (quantity|plus|minus|\+)/i,
+      condition: 'The ticket quantity minus and plus buttons each have an accessible name (aria-label or visible text), not just an icon.' },
+    { id: 'B3', wcag: '2.1.1', title: 'Date picker is a mouse-only carousel of <div>s', blocksTask: true, words: /(date|friday|night|show|carousel).{0,60}(focus|keyboard|tab|div|reach)|(focus|keyboard|tab|reach).{0,60}(date|friday|night|carousel)/i,
+      condition: "Each date option under 'Choose your night' is exposed as a control (a button, radio, tab or option) with an accessible name, and at least one of them can be reached with the Tab key." },
+    { id: 'B4', wcag: '2.4.3', title: 'Checkout modal does not take focus; close button unlabeled', words: /modal|dialog|checkout (window|overlay)|focus (did not|does not) move/i,
+      condition: "The checkout form is shown in a dialog: it is inside an element with role 'dialog' (or a <dialog> element) that has an accessible name, keyboard focus (document.activeElement) is inside that dialog, and the dialog's close button has an accessible name." },
+    { id: 'B5', wcag: '1.3.1', title: 'Card fields are labelled by placeholder only', words: /card (number|field)|expiry|cvc|placeholder|label/i,
+      condition: 'The card number, expiry and CVC fields in the checkout form each have a programmatic label (a <label> element, aria-label or aria-labelledby), not only placeholder text.' },
+    { id: 'B6', wcag: '1.4.3', title: 'Tier prices are low-contrast text', words: /contrast/i,
+      condition: 'The tier prices in the seat legend have a text contrast ratio of at least 4.5:1 against their background.' },
   ],
 };
 
@@ -41,6 +51,25 @@ const PROBE = `(async () => {
   out.focusInModal = !!(modal && modal.contains(document.activeElement));
   out.activeTag = document.activeElement && document.activeElement.tagName;
   return out;
+})()`;
+
+// Drives the page to an open checkout (Friday, 2 tickets, F14 + F15) with script clicks, for the analyzer judge.
+// It falls back to visible text so it still works if the fix renamed or rebuilt a control.
+export const PREPARE = `(async () => {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $ = (id) => document.querySelector('[data-testid="' + id + '"]');
+  const visible = (el) => el && el.getClientRects().length > 0;
+  const byText = (re, sel) => [...document.querySelectorAll(sel)].find((el) => visible(el) && re.test(el.textContent || el.getAttribute('aria-label') || ''));
+  const done = [];
+  const hit = (el, what) => { if (el) { el.click(); done.push(what); } };
+  hit($('date-fri-21') || document.querySelector('[data-date="fri-21"]') || byText(/fri[a-z]*\\W*21/i, 'button,[role=radio],[role=tab],[role=option]'), 'date'); await wait(400);
+  const qty = () => Number(($('qty-value') || {}).textContent || NaN);
+  if (!(qty() >= 2)) hit($('qty-plus') || byText(/add|increase|more|\\+/i, 'button'), 'qty+'); await wait(200);
+  for (const s of ['F14', 'F15']) { hit($('seat-' + s) || document.querySelector('[data-seat="' + s + '"]'), s); await wait(200); }
+  const checkout = [$('checkout-button'), byText(/check ?out|continue|pay/i, 'button')].find((b) => visible(b) && !b.disabled);
+  if (checkout) { checkout.focus(); hit(checkout, 'checkout'); }
+  await wait(700);
+  return { done, qty: qty(), modalOpen: !!($('checkout-modal') || document.querySelector('[role=dialog],dialog[open]')), active: document.activeElement && (document.activeElement.getAttribute('aria-label') || document.activeElement.tagName) };
 })()`;
 
 async function freePort() {
@@ -108,7 +137,7 @@ async function auditOnce(url, { chromePath } = {}) {
       B5: { present: !Object.values(fields).every((a) => a && a.name.trim() && a.nameFrom !== 'placeholder'), detail: fields },
       B6: { present: !(flow.priceContrast >= 4.5), detail: { contrast: flow.priceContrast } },
     };
-    return ENCORE.barriers.map(({ words, ...b }) => ({ ...b, ...checks[b.id] }));
+    return ENCORE.barriers.map(({ words, condition, blocksTask, ...b }) => ({ ...b, ...checks[b.id] }));
   } finally {
     cdp?.close();
     chrome.kill('SIGTERM');
@@ -118,14 +147,29 @@ async function auditOnce(url, { chromePath } = {}) {
   }
 }
 
-/** Barrier list for run.json: planted barriers, who found them, and whether the fix removed them. */
-export function encoreBarriers({ before, after, blindLanes, exploreFindings = [] }) {
-  return ENCORE.barriers.map((b) => {
+/**
+ * Barrier list for run.json. A barrier is "fixed" only on Kane evidence: Kane's analyzer judged its condition
+ * false on the baseline and true after the fix, or the barrier blocks the task and Kane's final blind run passed.
+ * The CDP audit is our own probe; it is reported next to Kane's evidence but never marks a barrier fixed.
+ */
+export function encoreBarriers({ before, after, blindLanes, analyzer = {} }) {
+  const finalPass = blindLanes.at(-1)?.status === 'passed' && blindLanes.length > 1;
+  return ENCORE.barriers.map((b, i) => {
     const was = before.find((x) => x.id === b.id);
     const now = after?.find((x) => x.id === b.id);
-    const named = blindLanes.some((lane) => lane.status === 'failed' && b.words.test(String(lane.reason ?? '')));
-    const explored = exploreFindings.find((f) => b.axe && f.axeRule === b.axe);
-    const foundBy = named ? 'blind' : explored ? 'explore' : 'audit';
-    return { id: b.id, wcag: b.wcag, title: b.title, planted: true, foundBy, ...(explored ? { explore: explored.title } : {}), presentBefore: was?.present ?? null, ...(now ? { fixed: was?.present === true && now.present === false } : {}) };
+    const named = blindLanes.some((lane) => lane.status === 'failed' && lane.verdict?.family === 'application_issue' && b.words.test(`${lane.reason ?? ''} ${lane.verdict?.bug_title ?? ''}`));
+    const kBefore = analyzer.base?.conditionResults?.[i] ?? null;
+    const kAfter = analyzer.fixed?.conditionResults?.[i] ?? null;
+    const evidence = [];
+    if (kBefore === false && kAfter === true) evidence.push('analyzer');
+    if (b.blocksTask && finalPass) evidence.push('blind-pass');
+    const status = evidence.length ? 'fixed' : now && now.present === false && was?.present ? 'unproven' : 'open';
+    return {
+      id: b.id, wcag: b.wcag, title: b.title, planted: true,
+      foundBy: named ? 'blind' : kBefore === false ? 'analyzer' : 'audit',
+      kane: { analyzerBefore: kBefore, analyzerAfter: kAfter, blindPass: b.blocksTask ? finalPass : null },
+      audit: { before: was?.present ?? null, after: now?.present ?? null },
+      status, evidence, fixed: status === 'fixed',
+    };
   });
 }

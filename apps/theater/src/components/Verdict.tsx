@@ -3,13 +3,14 @@ import { clamp, easeOutExpo, reveal, rise } from '../lib/util';
 import { Cross } from './Icons';
 
 /** The red moment: Kane's run_end verdict, every field quoted verbatim from kane.ndjson. */
-export function Verdict({ lane, local, fixture }: { lane: Lane; local: number; fixture?: boolean }) {
+export function Verdict({ lane, local, fixture, recheckNext }: { lane: Lane; local: number; fixture?: boolean; recheckNext?: boolean }) {
   const end = lane.runEnd;
   const v = end?.verdict ?? lane.meta?.verdict ?? {};
   const error = end?.per_flow_metadata?.find((m) => m.error_message)?.error_message ?? end?.reason ?? null;
   const confidence = typeof v.confidence === 'number' ? v.confidence : null;
   const flash = local < 900 ? Math.sin(clamp(local / 900) * Math.PI) : 0;
   const card = easeOutExpo(reveal(local, 150, 900, (x) => x));
+  const selfBlame = !!v.family && v.family !== 'application_issue' && v.confirmed !== true;
 
   return (
     <div className="absolute inset-0">
@@ -55,6 +56,15 @@ export function Verdict({ lane, local, fixture }: { lane: Lane; local: number; f
               {v.severity && <p className="mt-4 font-mono text-[15px] text-dim">severity: {v.severity}</p>}
             </Box>
           </div>
+
+          {selfBlame && (
+            <p className="mt-7 rounded-[16px] border border-focus/35 bg-focus/10 px-6 py-4 text-[20px] leading-snug text-[#fff3b0]" style={rise(local, 2200)}>
+              Kane blamed its own run here (family {v.family}, not confirmed as a product bug).{' '}
+              {recheckNext
+                ? 'Blind Run does not count that against the app yet: the same blind task runs once more, and that try is next.'
+                : 'This was already the re-run, so Kane’s verdict and the screen-reader log go to the agent as the next brief.'}
+            </p>
+          )}
 
           <div className="mt-7 flex items-center gap-3 text-[16px] text-dim" style={rise(local, 2400)}>
             {v.family && <Tag>family: {v.family}</Tag>}

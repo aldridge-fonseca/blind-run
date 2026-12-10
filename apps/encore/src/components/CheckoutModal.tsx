@@ -33,8 +33,6 @@ function validate(f: Record<string, string>) {
   return e;
 }
 
-// PLANTED BARRIER B4: the modal is a plain overlay. It never moves focus inside, does not trap focus,
-// has no dialog role, and its close button is an unlabeled icon.
 export default function CheckoutModal({ date, seats, onClose, onPaid }: Props) {
   const [form, setForm] = useState({ name: '', email: '', card: '', expiry: '', cvc: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -146,7 +144,6 @@ export default function CheckoutModal({ date, seats, onClose, onPaid }: Props) {
             <span className="text-[12px] text-haze">Visa · Mastercard · Amex</span>
           </div>
 
-          {/* PLANTED BARRIER B5: card fields rely on placeholder text only; there is no <label> or accessible name. */}
           <div className="mt-2.5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
             <div className="relative">
               <input

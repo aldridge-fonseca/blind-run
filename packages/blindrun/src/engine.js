@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { withRecordedChrome } from './chrome.js';
@@ -56,11 +56,11 @@ export function thin(frames, gap) {
 // A keyboard user needs far more key presses than a mouse user needs clicks, so blind lanes get a larger step budget.
 export const STEPS = { sighted: 40, blind: 100 };
 
-export async function runLane({ url, task, expect, laneDir, blind, timeout = 900, maxSteps = blind ? STEPS.blind : STEPS.sighted, chromePath, frameIntervalMs, log = () => {} }) {
+export async function runLane({ url, task, expect, laneDir, blind, timeout = 900, maxSteps = blind ? STEPS.blind : STEPS.sighted, assertionMode = 'dom', chromePath, frameIntervalMs, log = () => {} }) {
   await mkdir(laneDir, { recursive: true });
   const objective = blind ? blindObjective(task, expect) : sightedObjective(task, expect);
   const lane = await withRecordedChrome({ url, laneDir, blind, chromePath, frameIntervalMs: frameIntervalMs ?? (blind ? 1000 : 900) }, async ({ endpoint, recorder }) => {
-    const args = ['run', objective, '--url', url, '--cdp-endpoint', endpoint, '--agent', '--bug-detection', 'continue', '--assertion-mode', 'dom', '--max-steps', String(maxSteps), '--timeout', String(timeout)];
+    const args = ['run', objective, '--url', url, '--cdp-endpoint', endpoint, '--agent', '--bug-detection', 'continue', '--assertion-mode', assertionMode, '--max-steps', String(maxSteps), '--timeout', String(timeout)];
     const [cmd, cmdArgs] = kaneCommand(args);
     log(`kane ${blind ? 'blind' : 'sighted'} lane: waiting for the Kane lock, then running (max ${maxSteps} steps)`);
     const spawnedAt = Date.now();
@@ -113,6 +113,7 @@ export async function runLane({ url, task, expect, laneDir, blind, timeout = 900
     startedAt: new Date(origin).toISOString(),
     viewport: recorder.viewport,
     objective,
+    params: { maxSteps, timeout, assertionMode, bugDetection: 'continue' },
     exitCode: lane.exitCode,
     kaneVersion: start?.cli_version ?? null,
   };
@@ -133,6 +134,7 @@ export async function runExplore({ url, outDir, prompt = 'Explore the booking fl
   // explore writes step_*.json and run_summary.json into its working directory; keep those out of the caller's tree.
   const cwd = await mkdtemp(join(tmpdir(), 'blindrun-explore-'));
   const out = await collectProcess(spawn(cmd, cmdArgs, { cwd, stdio: ['ignore', 'pipe', 'pipe'] }), { timeoutMs: 20 * 60 * 1000 });
+  await rm(cwd, { recursive: true, force: true }).catch(() => {});
   await writeFile(join(outDir, 'explore.ndjson'), out.stdout);
   if (out.stderr.trim()) await writeFile(join(outDir, 'explore.stderr.txt'), out.stderr);
   const { records } = parseKaneNdjson(out.stdout);

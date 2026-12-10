@@ -1,0 +1,20 @@
+$ claude -p --restricted --safe-mode --strict-mcp-config --no-session-persistence --permission-mode acceptEdits --permission-prompts none --tools Read,Edit,Write,Glob,Grep --disallowedTools Bash,WebFetch,WebSearch,Task,Read(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/**),Edit(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/**),Write(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/**),Glob(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/**),Grep(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/**),Read(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/packages/blindrun/**),Edit(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/packages/blindrun/**),Write(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/packages/blindrun/**),Glob(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/packages/blindrun/**),Grep(//home/aldridge/.t3/worktrees/blind-run/w8-fixes-229f7904c9f4593d/packages/blindrun/**) --output-format stream-json --verbose --max-budget-usd 6 "<prompt.md>"
+# cwd: apps/encore/src
+
+[init] model=claude-sonnet-5-5 tools=Edit,Glob,Grep,Read,Write permissionMode=acceptEdits
+[tool] Read apps/encore/src/components/SeatMap.tsx
+[tool] Read apps/encore/src/components/DateCarousel.tsx
+[tool] Edit apps/encore/src/components/SeatMap.tsx
+[tool] Edit apps/encore/src/components/SeatMap.tsx
+[tool] Edit apps/encore/src/components/SeatMap.tsx
+[tool] Edit apps/encore/src/components/SeatMap.tsx
+[tool] Edit apps/encore/src/components/SeatMap.tsx
+[claude] I changed `components/SeatMap.tsx` so the seat grid is a single Tab stop with arrow-key navigation. I couldn't run the build or Kane's rerun, so none of this has been tested.
+
+- **Cause:** every open seat was its own Tab stop, so reaching row F and then checkout took dozens of Tab presses. Arrow keys did nothing.
+- **Tab order:** only one seat has `tabIndex=0` at a time (the one last focused, or the first open seat). The rest are `-1`. One Tab enters the grid and one more leaves it, which removes the 64 extra stops after F15.
+- **Arrow keys:** Left and Right move within the row, and Up and Down move to the nearest open seat in the adjacent row. Home and End jump to the first and last open seat in the row. Sold seats are skipped, and focus actually moves to the new seat.
+- **Selecting:** Enter and Space still toggle the focused seat, so a blind user can arrow to F14, press Enter, arrow to F15 and press Enter.
+
+I didn't change `DateCarousel.tsx` beyond what attempt 1 already did, since the date buttons were reachable by Tab in Kane's run.
+[result] success turns=8 duration=18s cost=$0.09

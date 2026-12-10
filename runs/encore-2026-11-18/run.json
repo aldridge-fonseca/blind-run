@@ -1,6 +1,7 @@
 {
   "id": "encore-2026-11-18",
   "title": "Encore · book two seats, eyes closed",
+  "superseded": "First run, kept as history. The agent's working directory still had a comment naming each planted barrier, and its prompt listed accessibility patterns to apply; the discarded first tries of each rerun are in fix-N/discarded-try but are not replayed. This note and the explore block were added to run.json by hand; the featured run is encore-2026-11-18-clean.",
   "createdAt": "2026-11-18T14:11:20.990Z",
   "url": "http://127.0.0.1:4310/",
   "task": "Book 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.",
