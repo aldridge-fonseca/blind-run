@@ -1,8 +1,8 @@
 # blindrun
 
-**Your app works when you can see it. `blindrun` proves whether it works with your eyes closed.**
+**Your app works when you can see it. `blindrun` tests whether the same path works with your eyes closed.**
 
-`blindrun` gives [Kane CLI](https://www.lambdatest.com/kane-cli) the same task twice: once as a sighted user, and once as a blind user (black screenshots, mouse blocked, keyboard only; Kane can still read the DOM and accessibility tree, as a screen reader does). It records what a screen reader would say at every focus change. When the blind run fails, it hands Kane's verdict to Claude Code, rebuilds the app and makes Kane run the task blind again. A fix only counts when that run is green.
+`blindrun` gives [Kane CLI](https://github.com/LambdaTest/kane-cli) the same task twice: once as a sighted user, and once as a blind user (black screenshots, mouse blocked, keyboard only; Kane can still read the DOM and accessibility tree, as a screen reader does). It records what a screen reader would say at every focus change. When the blind run fails, it hands Kane's verdict to Claude Code, rebuilds the app and makes Kane run the task blind again. A fix only counts when that rerun passes; the strict committed demo shows that the loop can also exhaust its retries and stay blocked.
 
 ## Requirements
 
@@ -20,11 +20,12 @@ No runtime npm dependencies. From the repo root: `node packages/blindrun/bin/bli
 blindrun run http://127.0.0.1:4310/ "Book 2 seats in row F for Friday's show." \
   --expect "You're going!" --out runs/my-check
 
-# Close the loop: Claude Code fixes <app>/src, the app is rebuilt and Kane reruns blind (≤ 3 attempts)
-blindrun fix runs/my-check --app apps/encore --build "pnpm build" --serve "pnpm preview --port {port}"
+# Close the loop in a disposable checkout: Claude Code fixes <app>/src,
+# the app is rebuilt and Kane reruns blind (≤ 3 attempts)
+blindrun fix runs/my-check --app /path/to/app --build "pnpm build" --serve "pnpm preview --port {port}"
 
-# The showcase, end to end, from the encore-baseline-v2 tag
-blindrun demo --explore-project <kane project id>
+# The showcase, end to end, from the pinned Encore baseline commit
+blindrun demo
 
 # Screen-reader voice for a run (ElevenLabs, cached by text hash)
 blindrun voice runs/my-check
@@ -61,9 +62,9 @@ Afterwards `blindrun` compares `git status` with a snapshot taken before the age
 
 **Every Kane run is kept.** If Kane blames its own run (a failure whose verdict family is not `application_issue` and not confirmed), the blind task runs once more as `fix-N/recheck/`. A pass is confirmed by a second, independent blind run (`fix-N/confirm/`; `demo` does this by default, `fix --confirm`). Each try is its own lane in `run.json` and the Theater replays all of them. If no attempt is green after three tries, it writes `BLOCKED_NEEDS_HUMAN`.
 
-**`fix` on your own app.** `--serve` starts the rebuilt app; `{port}` in it (and `$PORT`) is the port of the run's URL, or `--port`. The default is `pnpm preview --port {port} --host 127.0.0.1`.
+**`fix` on your own app.** Use a disposable branch or copy: the agent edits `<app>/src` in place, and `<app>` must be inside a git repository. `--serve` starts the rebuilt app; `{port}` in it (and `$PORT`) is the port of the run's URL, or `--port`. The default is `pnpm preview --port {port} --host 127.0.0.1`.
 
-**Demo.** `blindrun demo` exports `apps/encore` at the `encore-baseline-v2` tag (`git archive`) into a fresh git repo with one commit and no history, so the planted-barrier docs, tests, committed runs and Blind Run are not even on disk next to the agent. It builds and serves Encore on :4310, then:
+**Demo.** `blindrun demo` exports `apps/encore` at commit `a1dbe7294c8935e4165bf44288061ad0f77f1beb` (`git archive`) into a fresh git repo with one commit and no history, so the planted-barrier docs, tests, committed runs and Blind Run are not even on disk next to the agent. It builds and serves Encore on :4310, then:
 
 1. audits the planted barriers with its own CDP probe (`audit/before.json`), and asks Kane's analyzer to judge one condition per barrier (`kane-cli run --analyzer-only --condition ...`, on a page driven to an open checkout);
 2. optionally runs `kane-cli explore` (`--explore-project <id>`), recorded as Kane's raw axe-core findings;

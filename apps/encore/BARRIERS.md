@@ -1,6 +1,6 @@
 # Encore: planted accessibility barriers
 
-> **These barriers are intentionally planted for the Blind Run demo.** Encore is a fictional booking app built to be tested by Blind Run. For mouse users it works flawlessly; for a blind keyboard user it is broken on purpose, in six real, common ways. Each one is ordinary code (no feature flags, no `?fixed=1` toggles). The baseline commit is tagged `encore-baseline-v2`; fixes are made by editing the code.
+> **These barriers are intentionally planted for the Blind Run demo.** Encore is a fictional booking app built to be tested by Blind Run. For mouse users it works flawlessly; for a blind keyboard user it is broken on purpose, in six real, common ways. Each one is ordinary code (no feature flags, no `?fixed=1` toggles). The comment-free baseline is commit `a1dbe7294c8935e4165bf44288061ad0f77f1beb`; fixes are made by editing the code.
 
 The demo task: *Book 2 seats in row F for Friday's show* and see **"You're going! Order #ENC-4821 · Row F · Seats 14–15"**. Row F on Friday has exactly one pair left, F14–F15.
 
@@ -15,6 +15,6 @@ The demo task: *Book 2 seats in row F for Friday's show* and see **"You're going
 
 B1 and B3 stop the task outright (nothing to Tab to). B2, B4 and B5 make it confusing or slow once B1 and B3 are fixed. B6 is a visual-contrast finding for the automated audit, not for the blind run.
 
-The source carries no comments that name or hint at these barriers or their fixes (they were removed for the `encore-baseline-v2` tag, so the fixing agent gets no answer key). This file lives outside `src/` and is not part of the agent's sandbox: `blindrun demo` exports only the app's build inputs into a fresh, history-free git repo, so this file, the tests, the committed runs and Blind Run itself are not there to read. `data-testid`s are stable test hooks and deliberately carry no accessibility meaning.
+The source carries no comments that name or hint at these barriers or their fixes (they were removed in the baseline commit, so the fixing agent gets no answer key). This file lives outside `src/` and is not part of the agent's sandbox: `blindrun demo` exports only the app's build inputs into a fresh, history-free git repo, so this file, the tests, the committed runs and Blind Run itself are not there to read. `data-testid`s are stable test hooks and deliberately carry no accessibility meaning.
 
-The baseline was first tagged `encore-baseline` (511ba26), which still had a `PLANTED BARRIER` comment above each barrier. The first committed run (`runs/encore-2026-11-18`) was made from that tag; the featured run is made from `encore-baseline-v2`.
+The baseline was first tagged `encore-baseline` (511ba26), which still had a `PLANTED BARRIER` comment above each barrier. The first committed run (`runs/encore-2026-11-18`) was made from that tag. The featured strict run uses commit `a1dbe7294c8935e4165bf44288061ad0f77f1beb`; its evidence calls that baseline `encore-baseline-v2`, but no public tag with that name exists, so tooling now uses the immutable commit hash.

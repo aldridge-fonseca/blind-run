@@ -1,346 +1,188 @@
 # Blind Run
 
-**Your app works when you can see it. Does it work with your eyes closed?**
-
-Blind Run gives [Kane CLI](https://www.lambdatest.com/kane-cli) the same task twice: once as a sighted user, and once as a blind user. In the blind run the screen is black, the mouse doesn't work and a screen reader speaks every focus change. When the blind run fails, Kane's verdict goes to a coding agent (Claude Code), which fixes the app. The fix only counts once Kane, still blindfolded, completes the task.
-
 [![CI](https://github.com/aldridge-fonseca/blind-run/actions/workflows/ci.yml/badge.svg)](https://github.com/aldridge-fonseca/blind-run/actions/workflows/ci.yml)
-![Kane CLI 0.10.6](https://img.shields.io/badge/Kane_CLI-0.10.6-7c3aed)
-![Agent: Claude Code](https://img.shields.io/badge/agent-Claude_Code-d97706)
-![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![The Blind Run Theater replaying the committed run: sighted vs blind race, Kane's 740 verdict, Claude Code's fix, the green blind rerun](docs/assets/theater.gif)
+**Can a coding agent fix accessibility when it is judged by independent user-path evidence instead of by its own summary?**
 
-<sub>The Theater replaying the committed run <code>runs/encore-2026-11-18</code>. Every red and green here comes from a real Kane CLI run, and the NDJSON is committed byte for byte.</sub>
+Blind Run is an experiment harness that gives [Kane CLI](https://github.com/LambdaTest/kane-cli) the same web task twice: once as a sighted browser user and once behind a blindfold — a black screen, no mouse, keyboard-only input, and screen-reader-style announcements. Confirmed application failures become a concise evidence brief for Claude Code, which edits the app; Kane then re-runs the blind task. Blind Run Theater replays the whole process from committed artifacts.
 
-| | Sighted | Blind, before the fix | Blind, after Claude Code's fix |
-|---|---|---|---|
-| Kane result | ✅ `100 success.complete` | ❌ `740 assertion_error.confirmed_product_bug` | ✅ `100 success.complete` |
-| Time to book 2 seats | 124.4 s | **∞**: Kane stopped at 98.7 s, blocked | 323.5 s |
-| Kane steps | 18 | 11 | 48 |
+![Blind Run Theater replaying synchronized sighted and blind lanes](docs/assets/theater.gif)
 
-7 Kane runs, 286.9 Kane credits, 2 fix attempts by Claude Code, and 5 of 6 planted barriers fixed. The low-contrast prices are honestly left **open**.
+> **Status:** built during the [KaneCLI Online Hackathon](https://www.kaneclihack.sh/) and now maintained as post-hackathon open-source work. It is a research prototype, not a certification tool. The newest strict evidence run demonstrates the loop **failing** as well as detecting real barriers; read [Results](#results-from-the-committed-runs) before relying on it.
 
----
+## Why it matters
 
-## Judge it in 90 seconds
+Coding agents can claim that they fixed accessibility, but their summaries are not evidence. Blind Run separates the roles:
 
-You need Node 24+ and pnpm. No keys, no Kane account and no network after install.
+1. **Kane acts as the user** and records what happened.
+2. **Kane Analyzer inspects accessibility barriers** independently of the task verdict.
+3. **Claude Code only sees a failure brief** and edits the app.
+4. **Kane re-tests the same user path** after each patch.
+5. **Theater preserves the replay**, including failures and discarded tries, so the result can be inspected instead of trusted.
 
-```sh
-git clone https://github.com/aldridge-fonseca/blind-run && cd blind-run
-pnpm install
-pnpm demo        # builds the Theater with the committed runs → http://localhost:4320/?run=latest
-```
+The Encore demo app intentionally contains six planted barriers. That makes the harness easier to evaluate: we can compare what Kane and the analyzer report with barriers we know are present.
 
-**What you'll see:** the sighted lane books the seats, while the blind lane Tabs past the date picker and seat map and goes **red with Kane's 740 verdict**, quoted verbatim. Next comes Claude Code's real diff, then the blind rerun going **green** on *"You're going! Order #ENC-4821 · Row F · Seats 14–15"*. Press `?` for shortcuts, `R` to reveal the page under the blindfold, or add `&present=1` for the 1920×1080 show.
+## Quick start: replay the committed evidence
 
-**Check that the evidence is real:** `pnpm test` runs the package tests plus [`tests/runs.test.mjs`](tests/runs.test.mjs). That test re-reads every committed `kane.ndjson` and fails if any summary disagrees with Kane's own `run_end`: result code, status, or the verdict object, which must match field for field. It also checks that every agent diff touches only `apps/encore/src/`.
-
-| Evidence | Path |
-|---|---|
-| Run manifest (sequence, credits, barriers) | [`runs/encore-2026-11-18/run.json`](runs/encore-2026-11-18/run.json) |
-| Sighted lane, Kane NDJSON | [`sighted/kane.ndjson`](runs/encore-2026-11-18/sighted/kane.ndjson) |
-| Blind lane, **the 740** | [`blind/kane.ndjson`](runs/encore-2026-11-18/blind/kane.ndjson) (line 28 is `run_end`) |
-| What the screen reader said | [`blind/announcements.jsonl`](runs/encore-2026-11-18/blind/announcements.jsonl) |
-| Fix briefs given to Claude Code | [`fix-1/brief.md`](runs/encore-2026-11-18/fix-1/brief.md), [`fix-2/brief.md`](runs/encore-2026-11-18/fix-2/brief.md) |
-| Claude Code's diffs and logs | [`fix-1/diff.patch`](runs/encore-2026-11-18/fix-1/diff.patch), [`fix-2/diff.patch`](runs/encore-2026-11-18/fix-2/diff.patch), `fix-N/agent.log` |
-| Blind re-verification, **green** | [`fix-2/kane.ndjson`](runs/encore-2026-11-18/fix-2/kane.ndjson) |
-| `kane-cli explore` (axe-core) | [`explore/`](runs/encore-2026-11-18/explore/) |
-| `--analyzer-only` condition probes | [`analyzer/summary.json`](runs/encore-2026-11-18/analyzer/summary.json) |
-| Kane Test Manager reports | `testUrl` in each `lane.json` |
-
-Want to spend real credits? `pnpm live` reruns the whole thing (see [Run it live](#run-it-live)).
-
----
-
-## How it works
-
-```mermaid
-flowchart LR
-    T["Task + expected text<br/>'Book 2 seats in row F…'<br/>'You're going! Order ENC-4821…'"]
-
-    subgraph S["Sighted lane"]
-        CS["Headless Chrome<br/>(screencast recorded)"]
-    end
-    subgraph B["Blind lane"]
-        CB["Headless Chrome + CDP blindfold<br/>• trusted mouse events blocked<br/>• black overlay<br/>• screen-reader hooks (AX tree)"]
-    end
-
-    T --> KS["kane-cli run<br/>--cdp-endpoint :sighted"]
-    T --> KB["kane-cli run<br/>--cdp-endpoint :blind<br/>--bug-detection continue"]
-    KS --- CS
-    KB --- CB
-    KS --> OK["✅ 100 passed"]
-    KB --> V["❌ 740 confirmed_product_bug<br/>verdict: bug_title, root_cause,<br/>suggestion, relevant_steps"]
-
-    V --> BR["fix-N/brief.md<br/>verdict + Kane steps +<br/>what the screen reader said"]
-    BR --> CC["Claude Code (claude -p)<br/>--restricted, Read/Edit/Write only,<br/>cwd = apps/encore/src"]
-    CC --> G{"diff only in src/?"}
-    G -- no --> X["attempt void"]
-    G -- yes --> RB["rebuild + serve app"]
-    RB --> KR["kane-cli run, blind again"]
-    KR -- "still failing" --> BR
-    KR -- "automation_bug<br/>(Kane blames itself)" --> RV["re-verify once;<br/>never counted as red or green"]
-    RV --> KR
-    KR -- "100 passed" --> DONE["✅ fix accepted"]
-    KR -- "3 attempts, still red" --> H["BLOCKED_NEEDS_HUMAN"]
-```
-
-1. **Two lanes, one task.** Each lane gets its own headless Chrome. Kane attaches with `--cdp-endpoint`, so Blind Run controls the browser Kane is driving.
-2. **The blindfold is enforced in the browser, not in the prompt.** Before any page script runs, Blind Run injects a script over CDP (`Page.addScriptToEvaluateOnNewDocument`) on every page, including the ones Kane opens. That script blocks trusted pointer and mouse events but lets keyboard-generated clicks (`detail === 0`) through, and it paints a black overlay, so Kane's own screenshots really are black. If Kane tries to "cheat" with the mouse, nothing happens.
-3. **A screen reader you can hear.** On every `focusin` and live-region change, Blind Run reads the node from Chrome's accessibility tree (`Accessibility.getPartialAXTree`) and writes an NVDA-style line such as `Seat F14, button, not pressed`. An icon-only button is announced as just "button". ElevenLabs voices the lines for the Theater.
-4. **Kane judges.** With `--bug-detection continue`, Kane separates *the app is broken* (`740`, `family: application_issue`, `confirmed: true`) from *I got stuck* (`family: automation_bug`).
-5. **The agent fixes; Kane decides.** Claude Code gets the brief and edits the app source. Blind Run rebuilds the app and Kane reruns the blind lane. That run's `run_end` is the only thing that closes the loop.
-
-![Round 1 in the Theater: the sighted lane at checkout while the blind lane is blocked. Kane pressed Tab and never reached a date or a seat](docs/assets/race.jpg)
-
-### What happened in the committed run
-
-| Step | What happened | Kane result |
-|---|---|---|
-| Sighted | Booked F14–F15, checked out, confirmed | `100` · 124.4 s · 31.6 cr |
-| Blind | Tabbed page → header links → hero links → *"WED 19 Nov … , clickable"* (the date strip, not focusable) → "button" → nothing else to reach | **`740`** · confidence 0.96 · 31.4 cr |
-| Fix 1 | Claude Code (46 turns, $1.12) turned dates into a radio group and the seat map into an ARIA grid, and labelled the stepper, modal and card fields. 7 files changed | `310 stuck.max_steps`, `automation_bug`, `confirmed: false`. Kane blamed its own run, so it was re-verified once: `310` again. **Not counted** either way |
-| Fix 2 | Brief from that run. Claude Code (26 turns, $0.73) found that picking a 2nd seat silently replaced the 1st, and that "Remove seat" was easy to mistake for Checkout. It fixed seat-picking, focus after removal, and reachable-but-unavailable Checkout, and added a skip link. 3 files changed | ✅ **`100 success.complete`** · 48 steps · 323.5 s |
-
-The agent never touched the task, the expected text, the tests or Blind Run itself. It ran with `--restricted` and only the Read/Edit/Write/Glob/Grep tools, with its working directory set to `apps/encore/src`, and any change outside `src/` voids the attempt.
-
-![The Theater's end card: ∞ → 323.5 s, barriers by WCAG criterion, 7 Kane runs, 286.9 credits, raw evidence links](docs/assets/result.jpg)
-
----
-
-## Kane's three roles
-
-1. **Product runtime: Kane *is* the users.** The same Kane agent plays a sighted mouse user and a blind keyboard-and-screen-reader user, on any URL you give it.
-2. **Verifier: Kane gives the verdict.** The red is Kane's `740 assertion_error.confirmed_product_bug` with a root cause and a suggestion. The green is Kane completing the task blind and reading the confirmation text.
-3. **Gate in the build loop: Kane decides whether a fix counts.** The coding agent's work is accepted only when Kane's blind rerun returns `100`. Kane's self-blame verdicts (`automation_bug`) are re-verified, never counted as a pass or a product failure.
-
----
-
-## Niche Kane CLI features used (exact commands)
-
-**1. `--cdp-endpoint`: Kane drives a browser we constrained.** This is what makes the blindfold real: Kane runs inside a Chrome where the mouse is dead and the screen is black.
+No API keys or external agent credentials are needed for the demo replay.
 
 ```sh
-kane-cli run "<blind objective>" --url http://127.0.0.1:4310/ \
-  --cdp-endpoint http://127.0.0.1:<port> --agent \
-  --bug-detection continue --assertion-mode dom --max-steps <n> --timeout 900
-```
-
-The blind objective, verbatim from [`blind/lane.json`](runs/encore-2026-11-18/blind/lane.json):
-
-> You are a blind user who navigates with the keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys).
-> The mouse does not work and the screen is black.
-> Book 2 seats in row F for Friday's show. … Verify, by reading the page text as a screen reader would, that the page says "You're going! Order #ENC-4821 · Row F · Seats 14–15".
-
-**2. `--bug-detection continue`: 740 verdicts.** Kane's `run_end` carries a structured verdict (`family`, `confirmed`, `bug_title`, `root_cause`, `agent_fault_assessment`, `suggestion`, `relevant_steps`). Blind Run feeds it to the agent as-is and uses `family`/`confirmed` to tell a product bug from a Kane misstep.
-
-**3. `kane-cli explore`: axe-core findings we didn't script.** It runs local, read-only and capped at 3 leases. It cost 15.9 credits on the baseline:
-
-```sh
-kane-cli explore run --url http://127.0.0.1:4310/ \
-  --prompt "Explore the booking flow with the keyboard and note accessibility problems" \
-  --max-leases 3 --local-orchestration --browser local --headless \
-  --policy read_only --no-recheck --agent --project <project-id>
-```
-
-From [`explore/findings.json`](runs/encore-2026-11-18/explore/findings.json): `button-name` (high, 2 elements: the icon-only ± stepper, **B2**), `color-contrast` (medium, 14 elements: includes the tier prices, **B6**) and `scrollable-region-focusable` (medium, 1 element: the date strip, **B3**).
-
-**4. `--analyzer-only --condition`: yes/no probes on a page, with no actions.** We judged the same five conditions on the baseline and on the fixed build:
-
-```sh
-kane-cli run --analyzer-only --cdp-endpoint http://127.0.0.1:9333 --agent --assertion-mode dom \
-  --condition "The date options under 'Choose your night' are keyboard-focusable controls …" \
-  --condition "The ticket quantity minus and plus buttons each have an accessible name …" \
-  --condition "The tier prices in the seat legend have a text contrast ratio of at least 4.5:1 …" \
-  --condition "…"   # full text in analyzer/summary.json
-```
-
-| Condition (abridged) | Baseline | After Claude Code's fix |
-|---|---|---|
-| Date options are keyboard-focusable (B3) | ❌ false | ✅ true |
-| Quantity −/+ have accessible names (B2) | ❌ false | ✅ true |
-| Tier prices meet 4.5:1 contrast (B6) | ❌ false | ❌ false (not fixed, matches the run) |
-| Every seat is focusable and named | ❌ false | ❌ false, see below |
-| Seat map is Tab-reachable (roving tabindex counts) | ❌ false | ❌ false, see below |
-
-The seat-map conditions stay false on the fixed build, and that's correct for the page Kane looked at. The fixed seat map is an ARIA grid with a roving tabindex, which stays **locked (every seat `tabindex=-1`) until a night is chosen**. On the initial page no seat is a Tab stop yet. That's why this static probe complements a full blind run but can't replace one. Note: `--analyzer-only` ignores `--url` and judges the current page, so each probe ran in a Chrome opened directly on that build (the only tab, checked before and after).
-
----
-
-## The verdict, verbatim
-
-From [`runs/encore-2026-11-18/blind/kane.ndjson`](runs/encore-2026-11-18/blind/kane.ndjson), line 28. These are the `run_end` fields, pretty-printed with the values untouched:
-
-```json
-{
-  "type": "run_end",
-  "status": "failed",
-  "result_code": 740,
-  "reason_code": "assertion_error.confirmed_product_bug",
-  "reason": "Tab skips Friday and all seats, leaving only quantity controls; keyboard-only booking cannot be completed.",
-  "one_liner": "Keyboard-only users cannot choose Friday or select seats, so they cannot complete this booking.",
-  "verdict": {
-    "confirmed": true,
-    "status": "failed",
-    "family": "application_issue",
-    "category": "functional_defect",
-    "category_proposal": "",
-    "severity": "major",
-    "root_cause": "The booking controls for the Friday show and individual seats are not reachable when moving through the page with the Tab key. The keyboard reaches only the quantity controls.",
-    "agent_fault_assessment": "The agent followed the required keyboard-only method and used Tab to move through the page. It did not click, type into an unrelated field, or make a wrong selection. The required Friday and seat controls were skipped by the page's keyboard focus order, so the agent could not cause or recover from this outcome.",
-    "bug_title": "Friday show and seat controls are skipped in keyboard navigation",
-    "signals": [
-      {
-        "step": "0-10",
-        "kind": "objective_contradiction",
-        "excerpt": "Tab skips Friday and all seats, leaving only quantity controls; keyboard-only booking cannot be completed."
-      }
-    ],
-    "confidence": 0.96,
-    "suggestion": "Make the Friday show option and every available seat reachable by Tab, with a clear keyboard focus indicator. Retest the full booking flow using only Tab, Shift+Tab, Enter, Space, and arrow keys.",
-    "one_liner": "Keyboard-only users cannot choose Friday or select seats, so they cannot complete this booking.",
-    "relevant_steps": [2, 3, 4, 10],
-    "culprit_step": "0-10",
-    "credits_consumed": 4.295,
-    "mode": "terminal"
-  },
-  "credits_consumed": 31.399869999999996
-}
-```
-
-And the green, from [`fix-2/kane.ndjson`](runs/encore-2026-11-18/fix-2/kane.ndjson):
-
-```json
-{
-  "type": "run_end",
-  "status": "passed",
-  "result_code": 100,
-  "reason_code": "success.complete",
-  "summary": "Booked two seats in Row F for Friday's show.\nCompleted checkout using the provided contact and test payment details.\nThe booking was confirmed: You're going! Order #ENC-4821 · Row F · Seats 14–15.",
-  "one_liner": "booked two Row F seats for Friday's show on the event booking site",
-  "credits_consumed": 64.1840805
-}
-```
-
-![Kane's 740 verdict card in the Theater](docs/assets/verdict.jpg)
-
----
-
-## The planted barriers
-
-> **These are intentionally planted.** Encore (`apps/encore`) is a fictional concert-booking app built to be tested. It works perfectly with a mouse and is broken on purpose for a blind keyboard user, in six common, real-code ways: no feature flags and no `?fixed=1` toggles. The broken baseline is the git tag `encore-baseline`. Details and line links are in [`apps/encore/BARRIERS.md`](apps/encore/BARRIERS.md).
-
-| ID | WCAG 2.2 | Planted barrier | Found by | Fixed by Claude Code? |
-|---|---|---|---|---|
-| B1 | 2.1.1 Keyboard | Seat map seats are click-only `<div>`s | Kane blind run (740) | ✅ ARIA grid, arrow keys |
-| B2 | 4.1.2 Name, Role, Value | Ticket −/+ buttons have no accessible name | `kane-cli explore` (axe `button-name`) | ✅ "Add a ticket" / "Remove a ticket" |
-| B3 | 2.1.1 Keyboard | Date picker is a mouse-only carousel of `<div>`s | Kane blind run (740) | ✅ radio group, one Tab stop |
-| B4 | 2.4.3 Focus Order | Checkout modal doesn't take focus; close button unlabeled | Blind Run audit (AX tree) | ✅ `role=dialog`, focus trap, Escape |
-| B5 | 1.3.1 / 3.3.2 | Card fields labelled by placeholder only | Blind Run audit (AX tree) | ✅ real labels |
-| B6 | 1.4.3 Contrast | Tier prices are low-contrast text | `kane-cli explore` (axe `color-contrast`) | ❌ **open**. Not a blind-user blocker, and the agent was told to leave the visual design alone |
-
-The before/after audit (`audit/before.json`, `audit/after.json`) reads Chrome's accessibility tree through stable `data-testid`s. That's how `run.json` knows which barriers were really removed, rather than trusting the agent's summary.
-
----
-
-## What Kane can't check here
-
-Honest limits of this demo and of the tool:
-
-- **This is a simulated blind user, not a real one.** The blindfold makes the mouse useless and the screen black, and Kane drives the keyboard. That proves the flow is *operable* without sight. It doesn't prove the experience is *good* for a real NVDA, JAWS or VoiceOver user.
-- **The screen-reader voice is NVDA-*style*, not NVDA.** Announcements are built from Chrome's accessibility tree (role, name, states). Real screen readers differ in verbosity and in how they handle virtual cursors and browse mode.
-- **Kane doesn't hear the audio.** It reads the DOM and screenshots. The ElevenLabs voice is for humans watching the Theater.
-- **Kane can blame itself.** Fix 1's rerun ended `310 stuck.max_steps` with `automation_bug, confirmed: false`. Blind Run treats that as *not checked*: it never counts as product-red or green, and it costs a re-verification (99 extra credits in this run).
-- **Contrast (B6) isn't a blind-run concern.** It was found by `explore`/axe-core and left open, so the end card says *Open*, not *Fixed*.
-- **Static probes miss stateful widgets.** The `--analyzer-only` seat-map condition stays false on the fixed build because the grid is locked until a night is chosen (see above).
-- **`explore` stopped on budget.** We capped it at 3 leases (`stop_reason: budget_leases`, `complete: false`), so its findings are a sample, not a full audit.
-- **One app, one task.** Encore is our showcase. `blindrun run` works on any URL, but we've only committed evidence for this flow.
-- **Mobile is not proven.** We packaged Encore as an Android APK and an iOS simulator app and ran `kane-cli --target emulator|simulator` on GitHub macOS runners. The Android emulator can't start there (`HVF error: HV_UNSUPPORTED`), and the iOS run failed in `simctl boot`. Everything we tried, with the raw logs, is in [`docs/MOBILE.md`](docs/MOBILE.md) and [`runs/mobile-2026-11-18/`](runs/mobile-2026-11-18/).
-
----
-
-## Use it on your own site
-
-Requirements: Node 24+, Google Chrome, [Kane CLI](https://www.lambdatest.com/kane-cli) 0.10+ logged in (`kane-cli whoami`), Claude Code (`claude`) for `fix`, and optionally `ELEVENLABS_API_KEY` for voice. Key names go in `.env` (see [`.env.example`](.env.example)), never values in the repo.
-
-```sh
-# Sighted + blind lanes on any URL
-pnpm blindrun run https://your-app.example "Sign up for the newsletter with jo@example.com" \
-  --expect "Thanks for subscribing" --out runs/my-check
-
-# Close the loop: Claude Code edits <app>/src, the app is rebuilt, Kane reruns blind (≤ 3 attempts)
-pnpm blindrun fix runs/my-check --app apps/my-app --build "pnpm build" --serve "pnpm preview"
-
-# axe-core findings via kane-cli explore (local, read-only)
-pnpm blindrun explore https://your-app.example
-
-# Screen-reader voice for the Theater
-pnpm blindrun voice runs/my-check
-
-# Watch it: the Theater lists every runs/<id>/ that has a run.json
+git clone https://github.com/aldridge-fonseca/blind-run.git
+cd blind-run
+corepack enable
+pnpm install --frozen-lockfile
 pnpm demo
 ```
 
-Or call the binary directly: `node packages/blindrun/bin/blindrun.js run <url> "<task>" --expect "<text>"`. Every `kane-cli` call goes through `flock $BLINDRUN_KANE_LOCK`, so parallel jobs never share a Kane session. A run is plain files ([`packages/blindrun/ARTIFACTS.md`](packages/blindrun/ARTIFACTS.md)) that the Theater replays without keys.
+Open the printed Theater URL — normally <http://localhost:4320/?run=latest>.
 
-### Run it live
+The demo also builds two usable copies of Encore:
+
+- `/encore-baseline/` — the intentionally inaccessible starting app;
+- `/encore-fixed/` — the baseline plus the final agent patch from the newest complete run. In the strict run that patch is **not** a proven fix, because the final blind lane still failed.
+
+Useful Theater shortcuts: `?` opens the shortcut list, `T` toggles idle-time skipping, `R` reveals the hidden page in the blind lane, and `V` cycles vision lenses.
+
+## Results from the committed runs
+
+The claims below come from artifacts committed under [`runs/`](runs). Times are Kane's reported lane durations, not wall-clock time for the whole orchestration.
+
+| Evidence | `encore-2026-11-18` | `encore-2026-11-18-clean` |
+|---|---:|---:|
+| Role | initial proof of concept, explicitly superseded | stricter clean replication, featured by `?run=latest` |
+| Sighted control | passed in 128.6 s | passed in 121.3 s |
+| First blind lane | failed in 97.5 s with Kane `740` — confirmed product bug | failed in 133.7 s with Kane `740` — confirmed product bug |
+| Fix attempts | 3 | 3 |
+| Final blind lane | **passed** in 317.0 s with Kane `100` | **failed** in 433.3 s with Kane `710` — final verification / agent misstep |
+| Agent activity | 72 turns, about $1.84 of Claude API usage | 22 turns, about $0.22 of Claude API usage |
+| Kane usage recorded in manifests | about 601.09 credits | about 620.33 credits |
+
+### What the passing run shows — and its caveats
+
+In [`runs/encore-2026-11-18/`](runs/encore-2026-11-18), the first blind lane failed because keyboard traversal could not reach Friday or the seats. After three Claude Code attempts, the blind rerun completed the booking and Kane reported the required confirmation text.
+
+That run remains valuable evidence, but it is marked `superseded` in its own manifest. The caveats are documented there: the agent prompt included common accessibility patterns, the app source still contained comments naming planted barriers, discarded blind tries were not fully replayable in Theater, and one analyzer manifest field was hand-corrected. It is therefore historical proof that the loop can close, not clean evidence that it closes reliably.
+
+### What the strict run shows
+
+[`runs/encore-2026-11-18-clean/`](runs/encore-2026-11-18-clean) removed the barrier-naming source comments, used a generic fix prompt, kept discarded tries replayable, and preserved the agent's structured output. Before the loop Kane Analyzer reported two of the six planted barriers (`B1` keyboard-accessible seat selection and `B3` modal focus trapping); after the final patch it no longer reported `B1` but still reported `B3`. More importantly, the end-to-end blind lane still failed after three patches.
+
+That failure is the point of keeping the evidence. Analyzer improvement is not the same as task success, and a coding agent's summary is not the same as an independently verified user path. The `BLOCKED_NEEDS_HUMAN` file in that run is generated by Blind Run when the configured retry budget is exhausted; it is intentional evidence, not scratch clutter.
+
+## How it works
+
+```text
+                  same task and success condition
+                  ┌────────────────────────────┐
+                  │                            │
+        sighted Chrome + Kane CLI      blindfolded Chrome + Kane CLI
+                  │                            │
+                  └──────────┬─────────────────┘
+                             │ NDJSON, frames, audio, lane manifests
+                             ▼
+                 application failure confirmed?
+                             │ yes
+                             ▼
+               Claude Code receives a scoped brief
+                             │
+                             ▼
+                     Vite rebuild + blind rerun
+                             │ repeat up to the configured budget
+                             ▼
+                    Blind Run Theater replay
+```
+
+The pieces are:
+
+- [`packages/blindrun`](packages/blindrun) — a zero-runtime-dependency Node.js CLI. It uses the Chrome DevTools Protocol to black out the page, block pointer input, force keyboard interaction, collect accessibility-tree announcements, and capture screenshots/audio evidence.
+- [`apps/encore`](apps/encore) — the concert-booking test app. [`BARRIERS.md`](apps/encore/BARRIERS.md) documents the six intentionally planted barriers.
+- [`apps/theater`](apps/theater) — the static replay UI. It synchronizes screenshots, key input, screen-reader audio, analyzer findings, diffs, agent output, and verdicts.
+- [`runs`](runs) — committed evidence for real runs. Artifacts are treated as evidence and should not be edited to improve a result.
+- [`apps/theater/fixtures`](apps/theater/fixtures) — small generated fixtures used when real runs are unavailable or for focused regression coverage.
+
+## Run it on your own app
+
+Requirements:
+
+- Node.js 24 or newer;
+- pnpm 10 or newer (Corepack can provide the pinned version);
+- Chrome or Chromium;
+- Kane CLI, installed and authenticated according to its documentation;
+- Claude Code, installed and authenticated according to its documentation;
+- optionally, `ELEVENLABS_API_KEY` for generated voice audio.
+
+Serve your app first, then record a pair of lanes:
 
 ```sh
-pnpm live    # = blindrun demo
+cp .env.example .env   # fill in only what you use; never commit this file
+pnpm install --frozen-lockfile
+
+node packages/blindrun/bin/blindrun.js run \
+  http://127.0.0.1:3000 \
+  "Sign in and create a new project" \
+  --expect "The project appears in the dashboard"
 ```
 
-This checks out `encore-baseline` into a throwaway `git worktree`, builds and serves Encore on :4310, audits the planted barriers, then runs sighted → blind → fix loop → blind, and voices the result. It needs Kane CLI logged in, Chrome and Claude Code, and costs roughly 150–300 Kane credits.
+If the blind lane fails, run the repair loop from a disposable branch or copy of the target app. `fix` expects the app to be inside a git repository and edits its `src/` tree in place:
 
----
-
-## Credits used
-
-| What | Kane runs | Kane credits |
-|---|---|---|
-| Sighted lane | 1 | 31.6 |
-| Blind lane (740) | 1 | 31.4 |
-| Fix 1 rerun + its re-verification (both `automation_bug`) | 2 | 98.7 |
-| Fix 2 rerun (first try `automation_bug`, discarded) + green re-verification | 2 | 109.4 |
-| `kane-cli explore` on the baseline | 1 | 15.9 |
-| **Committed run total** (`run.json` → `kane`) | **7** | **286.9** |
-| `--analyzer-only` probes (baseline + fixed) | 2 | 24.9 |
-
-Claude Code cost for the two fix attempts was $1.84 (`fix-N/result.json`).
-
----
-
-## Architecture
-
-```
-apps/encore/         the app under test: Vite + React + Tailwind concert booking, planted barriers (BARRIERS.md)
-packages/blindrun/   the CLI + engine (Node 24 ESM, zero runtime deps)
-  src/chrome.js        headless Chrome per lane: blindfold + screen-reader hooks, screencast recorder
-  src/cdp.js           minimal CDP client (auto-attach to every page Kane opens)
-  src/engine.js        kane-cli run / explore, lane.json, run.json
-  src/fix.js           fix brief → claude -p (restricted) → diff guard → rebuild → blind rerun, ≤3 attempts
-  src/parsers.js       Kane NDJSON + AX-tree → NVDA-style announcements (unit tested)
-  src/voice.js         ElevenLabs TTS, cached by text hash
-  src/encore.js        before/after accessibility-tree audit of the planted barriers
-apps/theater/        the replay viewer: Vite + React, plays runs/<id>/ from static files
-runs/<id>/           committed real runs: kane.ndjson verbatim, frames, announcements, audio, briefs, diffs
-tests/               evidence-integrity tests over runs/
-apps/mobile/         Capacitor / WKWebView shells for the mobile attempt (docs/MOBILE.md)
-.github/workflows/   ci.yml (install, test, typecheck, build, serve) · mobile.yml (manual)
+```sh
+node packages/blindrun/bin/blindrun.js fix runs/<run-id> \
+  --app /path/to/your/app \
+  --build "pnpm build" \
+  --serve "pnpm preview --port {port} --host 127.0.0.1"
 ```
 
-The run format is the contract between the engine and the Theater: `run.json` holds the sequence of lanes and fixes, and each lane directory holds `lane.json`, `kane.ndjson`, `frames/`, `announcements.jsonl` and `audio.json`. The Theater tolerates missing optional parts, and `THEATER_RUNS=/path` adds more run directories.
+`pnpm live` runs the built-in Encore experiment end to end. Use `pnpm blindrun --help` for the CLI's full options.
 
-| Command | What it does |
-|---|---|
-| `pnpm demo` | Build the Theater with `runs/` and serve it on :4320 (no keys) |
-| `pnpm live` | Real end-to-end run with Kane CLI + Claude Code |
-| `pnpm test` | Package unit tests + evidence-integrity tests |
-| `pnpm typecheck` / `pnpm build` | All packages |
-| `pnpm --filter theater a11y` | axe-core audit of the Theater itself (0 violations) |
+## Verification commands
 
-See [`docs/SUBMISSION.md`](docs/SUBMISSION.md) for a one-page summary.
+The repository's baseline checks are:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+CI additionally builds the Encore baseline/final apps, serves the Theater, checks the `?run=latest` deep link, and verifies that the built evidence index is present.
+
+## Project layout
+
+```text
+apps/
+  encore/     deliberately inaccessible concert-booking demo app
+  mobile/     experimental native-shell work, not yet proven end to end
+  theater/    replay UI and generated fixtures
+packages/
+  blindrun/   orchestration CLI and CDP blindfold implementation
+runs/         committed real-run evidence
+scripts/      CI and fixture helper scripts
+tests/        evidence-integrity and unit tests
+docs/         historical and experimental documentation
+```
+
+## Limitations
+
+- **Not a screen-reader conformance suite.** The blind lane models keyboard-only use and screen-reader-style announcements through Chromium's accessibility tree. It is not NVDA, JAWS, VoiceOver, or a complete accessibility audit.
+- **A pass is evidence, not proof.** Kane can misclassify outcomes, and one successful path does not make an app accessible.
+- **Analyzer coverage is narrow.** In the Encore experiment the analyzer probes the planted barrier set; it does not detect every accessibility issue.
+- **The repair loop is unreliable.** The strict committed run fails after three attempts. Model choice, prompt quality, budgets, and Kane behavior all affect the result.
+- **Mobile is experimental.** The Android/iOS shell work in [`docs/MOBILE.md`](docs/MOBILE.md) did not reach a completed Kane mobile run during the hackathon.
+- **Evidence is byte-exact.** Committed logs may contain paths from the machine that produced them. Those paths are historical evidence, not configuration examples.
+
+## Documentation
+
+- [Historical hackathon submission](docs/hackathon-submission.md)
+- [Mobile experiment status](docs/MOBILE.md)
+- [Encore's planted barriers](apps/encore/BARRIERS.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), especially the evidence-integrity rules, and follow the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
