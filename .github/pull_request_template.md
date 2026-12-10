@@ -18,7 +18,7 @@ Committed evidence should remain byte-exact unless the PR explicitly explains a 
 
 ## Security and privacy
 
-<!-- Confirm no credentials, tokens, personal paths, or private data were added. -->
+<!-- Confirm no credentials, tokens, or private data were added. If new evidence contains machine-local paths or public report share links, disclose them explicitly rather than silently normalizing the evidence. -->
 
 ## Follow-ups
 
