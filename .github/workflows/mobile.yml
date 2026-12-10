@@ -64,6 +64,9 @@ env:
   LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
   TARGET: ${{ github.event.inputs.target }}
 
+permissions:
+  contents: read
+
 jobs:
   mobile:
     runs-on: macos-15 # arm64 Apple Silicon — required for --target emulator|simulator
