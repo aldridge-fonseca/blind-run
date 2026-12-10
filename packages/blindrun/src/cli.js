@@ -183,13 +183,13 @@ async function fixCommand({ positional, options }) {
 }
 
 /**
- * The app the agent works on: only the app's build inputs at the baseline tag, in a fresh git repo with one
+ * The app the agent works on: only the app's build inputs at the baseline commit, in a fresh git repo with one
  * commit and no history. Docs about the planted barriers, tests, committed runs and Blind Run are not there.
  */
-export async function exportSandbox(repoRoot, tag, dir) {
+export async function exportSandbox(repoRoot, commit, dir) {
   await mkdir(dir, { recursive: true });
   const paths = ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.gitignore', ENCORE.appPath, `:(exclude)${ENCORE.appPath}/BARRIERS.md`];
-  await must(run('sh', ['-c', `git archive --format=tar "$0" -- "$@" | tar -x -C "${dir}"`, tag, ...paths], { cwd: repoRoot }), 'git archive');
+  await must(run('sh', ['-c', `git archive --format=tar "$0" -- "$@" | tar -x -C "${dir}"`, commit, ...paths], { cwd: repoRoot }), 'git archive');
   await must(run('pnpm', ['install', '--frozen-lockfile', '--prefer-offline', '--filter', 'encore...'], { cwd: dir }), 'pnpm install (sandbox)');
   const g = (...args) => must(run('git', ['-c', 'user.name=blindrun', '-c', 'user.email=blindrun@localhost', ...args], { cwd: dir }), `git ${args[0]}`);
   await g('init', '-q');
@@ -198,7 +198,7 @@ export async function exportSandbox(repoRoot, tag, dir) {
   return g('rev-parse', 'HEAD');
 }
 
-/** The showcase: Encore baseline -> sighted -> blind -> fix loop -> green blind rerun (confirmed) -> voice. */
+/** The showcase: Encore baseline -> sighted -> blind -> fix loop -> final blind verdict -> voice. */
 async function demoCommand({ options }) {
   const repoRoot = await must(run('git', ['rev-parse', '--show-toplevel']), 'git root');
   const id = options.id ?? `encore-${stamp()}`;
@@ -207,8 +207,8 @@ async function demoCommand({ options }) {
   const url = `http://127.0.0.1:${port}/`;
   const sandbox = join(process.env.BLINDRUN_TMP ?? tmpdir(), `blindrun-${id}`);
   await mkdir(runDir, { recursive: true });
-  const baseline = await must(run('git', ['rev-parse', `${ENCORE.tag}^{commit}`], { cwd: repoRoot }), `the ${ENCORE.tag} tag`);
-  log(`baseline ${ENCORE.tag} = ${baseline.slice(0, 7)}; exporting the app into a history-free sandbox at ${sandbox}`);
+  const baseline = await must(run('git', ['rev-parse', `${ENCORE.baselineCommit}^{commit}`], { cwd: repoRoot }), 'the Encore baseline commit');
+  log(`baseline ${baseline.slice(0, 7)}; exporting the app into a history-free sandbox at ${sandbox}`);
   const sandboxBase = await exportSandbox(repoRoot, baseline, sandbox);
   const appDir = join(sandbox, ENCORE.appPath);
   let server = null;
@@ -227,7 +227,7 @@ async function demoCommand({ options }) {
   let sighted = null;
   const writeRun = async (extra = {}) => saveJson(join(runDir, 'run.json'), {
     id, title: 'Encore · book two seats, eyes closed', createdAt: new Date(runStart).toISOString(), url, task: ENCORE.task, expect: ENCORE.expect,
-    app: { name: ENCORE.name, path: ENCORE.appPath, baseline: ENCORE.tag, commit: baseline }, kaneVersion: sighted?.kaneVersion ?? null,
+    app: { name: ENCORE.name, path: ENCORE.appPath, baseline, commit: baseline }, kaneVersion: sighted?.kaneVersion ?? null,
     generator: { tool: 'blindrun demo', version: VERSION, params }, sequence, ...extra,
   });
   const probe = async (name) => {

@@ -9,7 +9,9 @@ import { CdpConnection } from './cdp.js';
 
 export const ENCORE = {
   name: 'Encore',
-  tag: 'encore-baseline-v2',
+  // Commit a1dbe72 is the comment-free baseline used by the strict committed run.
+  // It is referenced by hash rather than a mutable or unpushed tag.
+  baselineCommit: 'a1dbe7294c8935e4165bf44288061ad0f77f1beb',
   appPath: 'apps/encore',
   task: "Book 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.",
   expect: "You're going! Order #ENC-4821 · Row F · Seats 14–15",

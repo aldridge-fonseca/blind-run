@@ -40,6 +40,7 @@ export function End({ run, local }: { run: Run; local: number }) {
   const o = outcome(run);
   const beforeFailed = o.before?.status === 'failed';
   const afterMs = o.after?.status === 'passed' ? o.after.durationMs : null;
+  const afterFailed = o.after?.status === 'failed';
   const p = easeOutExpo(clamp((local - 600) / 1200));
   const arrow = clamp((local - 700) / 400);
   const num = easeOutBack(clamp((local - 900) / 700));
@@ -54,7 +55,7 @@ export function End({ run, local }: { run: Run; local: number }) {
       <div className="absolute inset-0" style={{ background: `radial-gradient(60% 50% at 30% 30%, rgb(48 209 88 / ${0.1 * p}), transparent 70%)` }} />
       <p className="relative text-[17px] font-semibold uppercase tracking-[0.28em] text-dim" style={rise(local, 100)}>Blind completion time</p>
       <TimeBars run={run} local={local} />
-      <div className="relative mt-4 flex items-center gap-10" aria-label={`Blind completion: ${beforeFailed ? 'did not finish' : o.before ? fmtSeconds(o.before.durationMs) : 'unknown'} before the fix${afterMs ? `, ${fmtSeconds(afterMs)} after` : ''}`}>
+      <div className="relative mt-4 flex items-center gap-10" aria-label={`Blind completion: ${beforeFailed ? 'did not finish' : o.before ? fmtSeconds(o.before.durationMs) : 'unknown'} before the fix${afterMs ? `, ${fmtSeconds(afterMs)} after` : afterFailed ? ', still did not finish after the final attempt' : ''}`}>
         <span className="relative text-[220px] font-light leading-none tracking-[-0.05em] text-fail" style={rise(local, 300, 900, 30)}>
           {beforeFailed ? '∞' : o.before ? (o.before.durationMs / 1000).toFixed(1) : '—'}
         </span>
@@ -62,14 +63,16 @@ export function End({ run, local }: { run: Run; local: number }) {
           <path d={`M4 20 H${4 + 140 * arrow}`} stroke="#71717a" strokeWidth="4" strokeLinecap="round" />
           {arrow > 0.9 && <path d="M130 6 L150 20 L130 34" fill="none" stroke="#71717a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
         </svg>
-        <span className="flex items-baseline gap-4 text-[220px] font-semibold leading-none tracking-[-0.03em] text-pass tabular" style={{ opacity: clamp(num * 1.3), transform: `scale(${0.85 + 0.15 * num})`, transformOrigin: 'left center' }}>
-          {afterMs != null ? (afterMs / 1000).toFixed(1) : '—'}
-          <span className="text-[72px] font-medium tracking-tight">s</span>
+        <span className={`flex items-baseline gap-4 text-[220px] font-semibold leading-none tracking-[-0.03em] tabular ${afterMs != null ? 'text-pass' : afterFailed ? 'text-fail' : 'text-dim'}`} style={{ opacity: clamp(num * 1.3), transform: `scale(${0.85 + 0.15 * num})`, transformOrigin: 'left center' }}>
+          {afterMs != null ? (afterMs / 1000).toFixed(1) : afterFailed ? '∞' : '—'}
+          {afterMs != null && <span className="text-[72px] font-medium tracking-tight">s</span>}
         </span>
       </div>
       <p className="relative mt-2 text-[24px] text-dim" style={rise(local, 600)}>
-        {beforeFailed ? 'Before the fix, a blind user could not finish at all.' : 'Blind run before the fix.'}
-        {o.sighted && o.sighted.status === 'passed' && <> Sighted user: <span className="text-fg">{fmtSeconds(o.sighted.durationMs)}</span>.</>}
+        {beforeFailed ? 'Before the fix, Kane’s blind lane could not finish at all.' : 'Blind run before the fix.'}
+        {afterMs != null && ' After the fix, the blind lane finished.'}
+        {afterFailed && ` After ${o.attempts} fix attempt${o.attempts === 1 ? '' : 's'}, the final blind lane still did not finish.`}
+        {o.sighted && o.sighted.status === 'passed' && <> Sighted lane: <span className="text-fg">{fmtSeconds(o.sighted.durationMs)}</span>.</>}
       </p>
 
       <AttemptStrip run={run} local={local} />
@@ -114,7 +117,7 @@ export function End({ run, local }: { run: Run; local: number }) {
             <p className="-mt-3 text-[17px] text-dim">
               Try it yourself:{' '}
               <a className="pointer-events-auto font-mono text-fg underline decoration-white/25 underline-offset-4" href={run.apps.baseline} target="_blank" rel="noreferrer">baseline</a>{' · '}
-              <a className="pointer-events-auto font-mono text-pass underline decoration-pass/40 underline-offset-4" href={run.apps.fixed} target="_blank" rel="noreferrer">fixed by this run</a>
+              <a className={`pointer-events-auto font-mono underline underline-offset-4 ${o.blindFixed ? 'text-pass decoration-pass/40' : 'text-fg decoration-white/25'}`} href={run.apps.fixed} target="_blank" rel="noreferrer">{o.blindFixed ? 'fixed by this run' : 'final agent state'}</a>
             </p>
           )}
           {run.fixture && <p className="-mt-5 text-[14px] leading-snug text-focus">Fixture tally{run.meta.note ? `: ${run.meta.note}` : ', not a real run.'}</p>}
@@ -143,7 +146,7 @@ function TimeBars({ run, local }: { run: Run; local: number }) {
   const rows = [
     o.sighted && { label: 'Sighted', lane: o.sighted },
     o.before && { label: 'Blind, before fix', lane: o.before },
-    o.after && { label: 'Blind, after fix', lane: o.after },
+    o.after && { label: o.after.status === 'passed' ? 'Blind, after fix' : 'Blind, final attempt', lane: o.after },
   ].filter(Boolean) as { label: string; lane: NonNullable<typeof o.before> }[];
   if (!rows.length) return null;
   const max = Math.max(...rows.map((r) => r.lane.durationMs)) * 1.25;

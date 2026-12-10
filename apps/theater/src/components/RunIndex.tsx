@@ -27,8 +27,8 @@ export function RunIndex() {
           </h1>
           <p className="mt-6 max-w-[680px] text-[19px] leading-relaxed text-dim">
             Each run below is a recording: Kane CLI does the same task twice, once sighted and once blind (black screen, keyboard only,
-            screen-reader voice). When the blind run fails, a coding agent fixes the app and Kane proves the fix. Everything plays from
-            committed files; no keys or network needed.
+            screen-reader voice). When the blind run fails, a coding agent edits the app and Kane re-tests it — including when the final
+            verdict is still a failure. Everything plays from committed files; no keys or network needed.
           </p>
         </section>
 
@@ -99,11 +99,11 @@ function RunCard({ run, featured }: { run: RunSummary; featured: boolean }) {
           <p className="relative z-10 mt-3 text-[15px] text-dim">
             Try the app:{' '}
             <a className="font-mono text-fg underline decoration-white/25 underline-offset-4" href="encore-baseline/">baseline</a>{' · '}
-            <a className="font-mono text-pass underline decoration-pass/40 underline-offset-4" href="encore-fixed/">fixed by this run</a>
+            <a className={`font-mono underline underline-offset-4 ${after === 'passed' ? 'text-pass decoration-pass/40' : 'text-fg decoration-white/25'}`} href="encore-fixed/">{after === 'passed' ? 'fixed by this run' : 'final agent state'}</a>
             <span className="text-faint"> (served by <code className="font-mono">pnpm demo</code>)</span>
           </p>
         )}
-                {st?.before && (
+        {st?.before && (
           <dl className="mt-6 grid grid-cols-3 gap-4">
             <div>
               <dt className="text-[12px] font-semibold uppercase tracking-[0.16em] text-faint">Sighted</dt>

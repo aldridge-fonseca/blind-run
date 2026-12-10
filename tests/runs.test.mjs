@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { encoreBarriers } from '../packages/blindrun/src/encore.js';
+import { execFileSync } from 'node:child_process';
+import { ENCORE, encoreBarriers } from '../packages/blindrun/src/encore.js';
 import { agentPrompt } from '../packages/blindrun/src/fix.js';
 
 const root = path.resolve(import.meta.dirname, '../runs');
@@ -18,6 +19,11 @@ const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 0.011, `${msg}: ${a} vs 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 
 test('there is at least one committed real run', () => assert.ok(runs.length > 0));
+
+test('the pinned Encore baseline commit exists and contains the app', () => {
+  execFileSync('git', ['cat-file', '-e', `${ENCORE.baselineCommit}^{commit}`], { cwd: path.resolve(import.meta.dirname, '..') });
+  execFileSync('git', ['cat-file', '-e', `${ENCORE.baselineCommit}:${ENCORE.appPath}/package.json`], { cwd: path.resolve(import.meta.dirname, '..') });
+});
 
 for (const id of runs) {
   const dir = path.join(root, id);
@@ -37,16 +43,17 @@ for (const id of runs) {
     }
   });
 
-  test(`${id}: blind lane fails before the fix and passes after`, () => {
+  test(`${id}: blind outcome matches the first and last Kane evidence`, () => {
     const first = runEnd(path.join(dir, blindSteps[0].dir, 'kane.ndjson'));
     const last = runEnd(path.join(dir, blindSteps.at(-1).dir, 'kane.ndjson'));
+    assert.equal(first.status, 'failed');
     assert.equal(first.result_code, 740);
     assert.equal(first.reason_code, 'assertion_error.confirmed_product_bug');
     assert.equal(first.verdict.family, 'application_issue');
-    assert.equal(last.status, 'passed');
-    assert.equal(last.result_code, 100);
-    assert.equal(run.outcome.blindBefore, 'failed');
-    assert.equal(run.outcome.blindAfter, 'passed');
+    assert.equal(run.outcome.blindBefore, first.status);
+    assert.equal(run.outcome.blindAfter, last.status);
+    if (last.status === 'passed') assert.equal(last.result_code, 100);
+    else assert.notEqual(last.result_code, 100);
   });
 
   test(`${id}: every fix attempt has a brief and a real diff limited to the app source`, () => {

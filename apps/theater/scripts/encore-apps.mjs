@@ -1,6 +1,6 @@
-// Builds the Encore app twice into the Theater's dist/, so judges can use it, not only watch it:
+// Builds the Encore app twice into the Theater's dist/, so users can try it, not only watch it:
 //   dist/encore-baseline/  the baseline the featured run started from (run.json app.commit)
-//   dist/encore-fixed/     that baseline plus the run's fix.patch (the agent's whole change)
+//   dist/encore-fixed/     that baseline plus the run's fix.patch (the final agent state, not always a proven fix)
 // Both come from git (`git archive <commit>`), so they match the run exactly, whatever is checked out.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

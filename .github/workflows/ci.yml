@@ -35,7 +35,7 @@ jobs:
           test -f apps/theater/dist/index.html
           test -f apps/theater/dist/runs/index.json
           node -e "const i=require('./apps/theater/dist/runs/index.json'); console.log(i.map(r=>r.id+(r.fixture?' (fixture)':'')).join('\n')); if(!i.length) process.exit(1)"
-      - name: Build the featured run's baseline and fixed Encore
+      - name: Build the featured run's baseline and final-agent-state Encore
         run: |
           node apps/theater/scripts/encore-apps.mjs
           test -f apps/theater/dist/encore-baseline/index.html
