@@ -6,7 +6,7 @@
 
 ## Requirements
 
-- Node.js 24+, Google Chrome (headless is fine)
+- Node.js 24+, Google Chrome (headless is fine), and `flock` for serialized Kane calls (standard on Linux)
 - Kane CLI 0.10+, logged in (`kane-cli whoami`)
 - Claude Code (`claude`) for `fix` and `demo`
 - `ELEVENLABS_API_KEY` for `voice` (optional)

@@ -4,7 +4,7 @@ Thanks for contributing to Blind Run. The project is small and evidence-driven: 
 
 ## Development setup
 
-Requirements: Node.js 24 or newer and pnpm 10 or newer. Corepack is the easiest way to get the pinned pnpm version.
+Requirements: Node.js 24 or newer and pnpm 12.18.0 or newer. Corepack is the easiest way to get the pinned pnpm version.
 
 ```sh
 corepack enable
@@ -18,7 +18,7 @@ Useful local commands:
 
 ```sh
 pnpm demo       # build and serve the Theater plus baseline/final Encore apps
-pnpm live       # instructions and prerequisites for a real Kane run
+pnpm live       # run the built-in Encore experiment end to end (requires Kane and Claude)
 pnpm blindrun   # CLI help
 ```
 

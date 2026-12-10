@@ -17,9 +17,9 @@ Coding agents can claim that they fixed accessibility, but their summaries are n
 
 1. **Kane acts as the user** and records what happened.
 2. **Kane Analyzer inspects accessibility barriers** independently of the task verdict.
-3. **Claude Code only sees a failure brief** and edits the app.
+3. **Claude Code is prompted from a scoped failure brief** and edits the app.
 4. **Kane re-tests the same user path** after each patch.
-5. **Theater preserves the replay**, including failures and discarded tries, so the result can be inspected instead of trusted.
+5. **Theater preserves the replay**, including failures and recorded discarded tries, so the result can be inspected instead of trusted.
 
 The Encore demo app intentionally contains six planted barriers. That makes the harness easier to evaluate: we can compare what Kane and the analyzer report with barriers we know are present.
 
@@ -108,8 +108,9 @@ The pieces are:
 Requirements:
 
 - Node.js 24 or newer;
-- pnpm 10 or newer (Corepack can provide the pinned version);
+- pnpm 12.18.0 or newer (Corepack can provide the pinned version);
 - Chrome or Chromium;
+- `flock` (standard on Linux) for serialized Kane calls, or `BLINDRUN_NO_LOCK=1` when you know only one blindrun process is running;
 - Kane CLI, installed and authenticated according to its documentation;
 - Claude Code, installed and authenticated according to its documentation;
 - optionally, `ELEVENLABS_API_KEY` for generated voice audio.
@@ -172,7 +173,7 @@ docs/         historical and experimental documentation
 - **Analyzer coverage is narrow.** In the Encore experiment the analyzer probes the planted barrier set; it does not detect every accessibility issue.
 - **The repair loop is unreliable.** The strict committed run fails after three attempts. Model choice, prompt quality, budgets, and Kane behavior all affect the result.
 - **Mobile is experimental.** The Android/iOS shell work in [`docs/MOBILE.md`](docs/MOBILE.md) did not reach a completed Kane mobile run during the hackathon.
-- **Evidence is byte-exact.** Committed logs may contain paths from the machine that produced them. Those paths are historical evidence, not configuration examples.
+- **Evidence is preserved rather than normalized.** Raw Kane NDJSON is committed byte-exact; other historical artifacts include documented hand-added notes and machine-local paths. Those paths are evidence, not configuration examples.
 
 ## Documentation
 

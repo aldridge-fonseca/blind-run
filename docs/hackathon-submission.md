@@ -1,6 +1,6 @@
 # Historical hackathon submission
 
-> **Post-hackathon note:** this document preserves what Blind Run was when it was entered in the [KaneCLI Online Hackathon](https://www.kaneclihack.sh/) (November 12–26). The current project documentation is the [README](../README.md); this page is historical context, not a judging checklist or a promise about the current state of the project.
+> **Post-hackathon note:** this document preserves what Blind Run was when it was entered in the [KaneCLI Online Hackathon](https://www.kaneclihack.sh/) (November 12–26, 2026). The current project documentation is the [README](../README.md); this page is historical context, not a judging checklist or a promise about the current state of the project.
 
 ## One sentence
 
