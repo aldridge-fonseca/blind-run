@@ -18,7 +18,7 @@ Blind Run makes an AI browser agent use a web app the way a blind user does — 
 
 The repository began during the event, used Kane CLI for web verification, and kept the evidence needed to inspect claims rather than relying on a polished demo alone. The event also required a hosted demo video and launch posts; those external links are not preserved in this repository.
 
-The original submission emphasized the first passing run. Post-hackathon review documented important caveats in `runs/encore-2026-11-18/run.json`: the agent prompt and app source made some barrier information easier to discover, discarded attempts were not fully replayable, and one manifest field was corrected by hand. The stricter `runs/encore-2026-11-18-clean/` run is therefore the default Theater evidence.
+The original submission emphasized the first passing run. Post-hackathon review documented important caveats in `runs/encore-2026-11-18/run.json`: the agent prompt and app source made some barrier information easier to discover, discarded attempts were not fully replayable, and the superseded note/explore block were added to the manifest by hand. The stricter `runs/encore-2026-11-18-clean/` run is therefore the default Theater evidence.
 
 ## Why it remains relevant
 
