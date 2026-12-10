@@ -60,8 +60,6 @@ concurrency:
 
 env:
   KANE_VERSION: "0.10.6"
-  LT_USERNAME: ${{ secrets.LT_USERNAME }}
-  LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
   TARGET: ${{ github.event.inputs.target }}
 
 permissions:
@@ -142,6 +140,9 @@ jobs:
         run: npm i -g @testmuai/kane-cli@${KANE_VERSION}
 
       - name: kane-cli login (basic auth)
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
         run: kane-cli login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY" < /dev/null
 
       - name: Mobile toolchain install
