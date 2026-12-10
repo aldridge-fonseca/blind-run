@@ -2,6 +2,8 @@
 
 This directory contains real run artifacts used by the tests and Blind Run Theater. They are evidence, not generated scratch output. Do not edit existing artifacts to make a result look better; any necessary redaction or correction must be documented in the PR that makes it.
 
+Raw evidence can include machine-local paths and capability-style Kane report share URLs. The share URLs are public report links, not API credentials; neither they nor the paths are configuration examples. Redact them only deliberately and disclose the redaction.
+
 ## Encore web runs
 
 - [`encore-2026-11-18/`](encore-2026-11-18/) — the initial proof of concept. Its final blind lane passed, but its manifest marks it superseded because the experiment controls were weaker and its superseded note/explore block were added by hand. The analyzer probes in that directory were committed later and are not part of the original run tally.
