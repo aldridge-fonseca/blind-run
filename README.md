@@ -118,7 +118,7 @@ Requirements:
 Serve your app first, then record a pair of lanes:
 
 ```sh
-cp .env.example .env   # fill in only what you use; never commit this file
+cp .env.example .env   # optional; export variables yourself or set BLINDRUN_ENV_FILE=.env
 pnpm install --frozen-lockfile
 
 node packages/blindrun/bin/blindrun.js run \
