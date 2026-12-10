@@ -40,6 +40,7 @@ for (const id of runs) {
       assert.equal(lane.status, end.status, `${step.dir} status`);
       assert.deepEqual(lane.verdict ?? null, end.verdict ?? null, `${step.dir} verdict is quoted verbatim`);
       near(lane.credits, Number(end.credits_consumed), `${step.dir} credits`);
+      if (lane.kaneDurationMs != null) near(lane.kaneDurationMs / 1000, Number(end.duration), `${step.dir} Kane duration`);
     }
   });
 
