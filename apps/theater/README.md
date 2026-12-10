@@ -60,4 +60,5 @@ The Theater is operable by keyboard and screen reader: a skip link, labelled lan
 | `pnpm --filter theater test:keys` | keyboard, deep-link and audio smoke test |
 | `pnpm --filter theater shoot <out> <runId> <moment...>` | 1920×1080 screenshots of moments |
 | `pnpm --filter theater record <out> <runId> [from] [seconds]` | presentation-mode frame sequence for video |
+| `node apps/theater/scripts/contact-sheet.mjs <framesDir> <out.png>` | contact sheet for a recorded frame sequence |
 | `pnpm --filter theater fixture` | rebuild `fixtures/sample-run` |
