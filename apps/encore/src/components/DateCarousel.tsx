@@ -13,8 +13,6 @@ interface Props {
   onChange: (id: string) => void;
 }
 
-// PLANTED BARRIER B3: a mouse-driven carousel built from <div>s.
-// Cards and arrows only respond to pointer clicks and drags; none of them can take keyboard focus.
 export default function DateCarousel({ value, onChange }: Props) {
   const strip = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });

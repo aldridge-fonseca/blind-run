@@ -1,3 +1,10 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# Security overrides for the experimental mobile shell's transitive build tools.
+# tar 8 requires Node 22+, which is compatible with this repository's Node 24+ floor.
+overrides:
+  cross-spawn: 7.1.2
+  minimatch: 11.0.12
+  tar: 8.1.0

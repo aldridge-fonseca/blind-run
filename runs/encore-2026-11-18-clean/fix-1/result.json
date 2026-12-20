@@ -1,0 +1,32 @@
+{
+  "attempt": 1,
+  "agent": {
+    "exitCode": 0,
+    "turns": 7,
+    "durationMs": 14871,
+    "costUsd": 0.05675039999999999,
+    "summary": "I made the date cards and the seats keyboard-operable, but I haven't built or run anything, so Kane's rerun hasn't been checked.\n\n- **Date cards** (`components/DateCarousel.tsx`): each card is now a real `<button>` instead of a clickable `div`. Tab reaches it, and Enter or Space selects it. It has a visible focus outline and an accessible label, for example \"FRI 21 Nov, 8:00 PM, Selling fast\". It reports whether it is selected, and the sold-out Saturday card is disabled.\n- **Seats** (`components/SeatMap.tsx`): the seats were also plain clickable `div`s, which would have blocked the flow at the next step. Available seats are now focusable and respond to Enter or Space. Each has a label like \"Row F, Seat 14, <tier>\" and reports whether it is selected. Sold seats are labelled unavailable and can't be focused.\n\nI didn't touch the checkout form or the confirmation text. I also left the small previous/next arrows beside the date strip as they are. They are still `div`s, but the cards no longer depend on them.\n\nEvery available seat is now a separate Tab stop, so reaching row F takes many Tab presses. I didn't add arrow-key movement between seats."
+  },
+  "files": [
+    "apps/encore/src/components/DateCarousel.tsx",
+    "apps/encore/src/components/SeatMap.tsx"
+  ],
+  "status": "failed",
+  "resultCode": 750,
+  "credits": 88.919,
+  "durationMs": 287600,
+  "tries": [
+    {
+      "dir": "fix-1",
+      "status": "failed",
+      "resultCode": 750,
+      "family": "automation_bug"
+    },
+    {
+      "dir": "fix-1/recheck",
+      "status": "failed",
+      "resultCode": 750,
+      "family": "automation_bug"
+    }
+  ]
+}

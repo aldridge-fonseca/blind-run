@@ -1,0 +1,9 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+Ios toolchain
+ ✓ Xcode — Xcode 16.4 · /Applications/Xcode_16.4.app/Contents/Developer
+ ✗ xcrun — xcrun cannot run simctl: Command failed: xcrun simctl help
+     fix: Run `xcode-select --install`, then confirm with `xcrun simctl list devices`. If Xcode is installed, `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer` repoints it.
+ ✓ xcuitest driver — bundled in the managed mobile deps (with prebuilt WDA)
+
+Mobile toolchain not ready (xcrun). Run `kane-cli doctor --target simulator` for details.

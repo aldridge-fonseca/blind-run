@@ -1,10 +1,9 @@
 // Minimal Chrome DevTools Protocol helper: launch headless Chrome, open a page, send commands.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 
-const CHROME = process.env.CHROME_BIN || '/usr/bin/google-chrome';
+const CHROME = process.env.CHROME_BIN || 'google-chrome';
 
 export async function launchChrome({ width = 1920, height = 1080, extraArgs = [] } = {}) {
   // Chrome's singleton socket path must stay short, so keep the profile under /tmp.
@@ -17,9 +16,11 @@ export async function launchChrome({ width = 1920, height = 1080, extraArgs = []
     '--autoplay-policy=no-user-gesture-required', '--disable-gpu', '--mute-audio', ...extraArgs, 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'], env: { ...process.env, TMPDIR: '/tmp' } });
   let errLog = '';
+  let spawnError = null;
   proc.stderr.on('data', (d) => { errLog += d; });
+  proc.once('error', (error) => { spawnError = error; });
   let endpoint = null;
-  for (let i = 0; i < 300 && !endpoint; i++) {
+  for (let i = 0; i < 300 && !endpoint && !spawnError; i++) {
     try {
       const port = fs.readFileSync(path.join(userDir, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim();
       if (port) {
@@ -28,7 +29,7 @@ export async function launchChrome({ width = 1920, height = 1080, extraArgs = []
       }
     } catch { await sleep(100); }
   }
-  if (!endpoint) { proc.kill('SIGTERM'); throw new Error(`Chrome did not start: ${errLog.slice(-800)}`); }
+  if (!endpoint) { proc.kill('SIGTERM'); throw new Error(`Chrome did not start: ${spawnError?.message ?? errLog.slice(-800)}`); }
   const close = () => { try { proc.kill('SIGTERM'); } catch {} try { fs.rmSync(userDir, { recursive: true, force: true }); } catch {} };
   process.on('exit', close);
   return { endpoint, close, pid: proc.pid };

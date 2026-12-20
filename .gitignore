@@ -1,12 +1,27 @@
+# Dependencies
 node_modules/
+
+# Build and test output
 dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+.turbo/
+.vite/
+
+# Local environment and credentials — never commit real values
 .env
 .env.*
 !.env.example
 .kane-home/
 .testmuai/
+
+# Logs, except committed run evidence
 *.log
-.DS_Store
+!runs/**/*.log
+
+# Scratch and generated mobile output
 tmp/
 runs/_scratch/
 runs/mobile-ci/
@@ -18,4 +33,16 @@ apps/mobile/build/
 apps/mobile/Encore.xcodeproj/
 apps/mobile/Encore-Info.plist
 apps/mobile/encore-ios.zip
-!runs/**/*.log
+
+# OS and editor junk
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+.idea/
+.vscode/

@@ -42,7 +42,7 @@ function parseLines<T>(text: string | null): T[] {
 
 export async function loadIndex(): Promise<RunSummary[]> {
   const runs = (await getJson<RunSummary[]>(`${RUNS}/index.json`)) ?? [];
-  return runs.sort((a, b) => Number(a.fixture) - Number(b.fixture) || String(b.createdAt).localeCompare(String(a.createdAt)));
+  return runs.sort((a, b) => Number(a.fixture) - Number(b.fixture) || Number(!!a.superseded) - Number(!!b.superseded) || String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
 /** Cleans a Kane step remark like `press_key: PRIMARY: Select seat 14C; role=button; text="…" | HINTS: …`. */
@@ -172,5 +172,7 @@ export async function loadRun(id: string): Promise<Run> {
     }),
   );
   const fixture = Boolean(meta.fixture || meta.label === 'fixture');
-  return { id, base, meta, fixture, lanes, fixes, sequence: sequence.filter((s) => (s.kind === 'lane' ? lanes.has(s.dir) : true)) };
+  const built = await getJson<{ run?: string; baseline?: string; fixed?: string }>('encore-apps.json');
+  const apps = built && built.run === id ? { baseline: built.baseline, fixed: built.fixed } : null;
+  return { id, base, meta, fixture, lanes, fixes, apps, sequence: sequence.filter((s) => (s.kind === 'lane' ? lanes.has(s.dir) : true)) };
 }

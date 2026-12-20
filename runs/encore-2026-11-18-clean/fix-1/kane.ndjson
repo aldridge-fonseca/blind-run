@@ -1,0 +1,188 @@
+{"type":"stream_start","cli_version":"0.10.6","surface":"run","pid":1435979,"v":1,"ts":"2026-11-18T16:05:00.226Z"}
+{"type":"recording_state","enabled":true,"session_id":"5c40b166-cc29-450d-8c67-4381165faa9c","persist":false,"v":1,"ts":"2026-11-18T16:05:00.255Z"}
+{"type":"skill_update_available","current":null,"latest":"0.1.4","install_cmd":"kane-cli install skill","v":1,"ts":"2026-11-18T16:05:01.204Z"}
+{"type":"bifurcation","flows":["Navigate to http://127.0.0.1:4310/ then You are a blind user who navigates with the keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys).\nThe mouse does not work and the screen is black.\nBook 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify, by reading the page text as a screen reader would, that the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\"."],"count":1,"v":1,"ts":"2026-11-18T16:05:11.054Z"}
+{"step":2,"status":"running","remark":"Step 1","v":1,"ts":"2026-11-18T16:05:12.956Z"}
+{"step":2,"status":"done","remark":"navigate: Navigate to http://127.0.0.1:4310/","v":1,"ts":"2026-11-18T16:05:12.959Z"}
+{"step":3,"status":"running","remark":"Step 2","v":1,"ts":"2026-11-18T16:05:15.892Z"}
+{"step":3,"status":"done","remark":"press_key: PRIMARY: press the Tab key","v":1,"ts":"2026-11-18T16:05:24.132Z"}
+{"step":4,"status":"running","remark":"Step 3","v":1,"ts":"2026-11-18T16:05:25.347Z"}
+{"step":4,"status":"done","remark":"wait: queued plan (8 steps): press_key \"encore\"; press_key \"encore\"; press_key \"encore","v":1,"ts":"2026-11-18T16:05:35.163Z"}
+{"step":5,"status":"running","remark":"Step 4","v":1,"ts":"2026-11-18T16:05:36.413Z"}
+{"step":5,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:36.442Z"}
+{"step":6,"status":"running","remark":"Step 5","v":1,"ts":"2026-11-18T16:05:37.741Z"}
+{"step":6,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:37.772Z"}
+{"step":7,"status":"running","remark":"Step 6","v":1,"ts":"2026-11-18T16:05:38.864Z"}
+{"step":7,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:38.888Z"}
+{"step":8,"status":"running","remark":"Step 7","v":1,"ts":"2026-11-18T16:05:40.130Z"}
+{"step":8,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:40.154Z"}
+{"step":9,"status":"running","remark":"Step 8","v":1,"ts":"2026-11-18T16:05:41.374Z"}
+{"step":9,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:41.396Z"}
+{"step":10,"status":"running","remark":"Step 9","v":1,"ts":"2026-11-18T16:05:42.687Z"}
+{"step":10,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:42.714Z"}
+{"step":11,"status":"running","remark":"Step 10","v":1,"ts":"2026-11-18T16:05:43.929Z"}
+{"step":11,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:43.951Z"}
+{"step":12,"status":"running","remark":"Step 11","v":1,"ts":"2026-11-18T16:05:45.159Z"}
+{"step":12,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:45.184Z"}
+{"step":13,"status":"running","remark":"Step 12","v":1,"ts":"2026-11-18T16:05:46.417Z"}
+{"step":13,"status":"done","remark":"wait: queued plan (2 steps): press_key \"Thu 20 Nov, 8:00 PM, Selling fast\"; press_key ","v":1,"ts":"2026-11-18T16:05:53.585Z"}
+{"step":14,"status":"running","remark":"Step 13","v":1,"ts":"2026-11-18T16:05:54.819Z"}
+{"step":14,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:05:54.840Z"}
+{"step":15,"status":"running","remark":"Step 14","v":1,"ts":"2026-11-18T16:05:56.053Z"}
+{"step":15,"status":"done","remark":"press_key: Press Space","v":1,"ts":"2026-11-18T16:05:56.100Z"}
+{"step":16,"status":"running","remark":"Step 15","v":1,"ts":"2026-11-18T16:05:57.340Z"}
+{"step":16,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Fri 21 Nov, 8:00 PM, Selling fast, Opening\"; p","v":1,"ts":"2026-11-18T16:06:11.093Z"}
+{"step":17,"status":"running","remark":"Step 16","v":1,"ts":"2026-11-18T16:06:12.360Z"}
+{"step":17,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:12.386Z"}
+{"step":18,"status":"running","remark":"Step 17","v":1,"ts":"2026-11-18T16:06:13.681Z"}
+{"step":18,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:13.707Z"}
+{"step":19,"status":"running","remark":"Step 18","v":1,"ts":"2026-11-18T16:06:14.888Z"}
+{"step":19,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:14.908Z"}
+{"step":20,"status":"running","remark":"Step 19","v":1,"ts":"2026-11-18T16:06:16.106Z"}
+{"step":20,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:16.128Z"}
+{"step":21,"status":"running","remark":"Step 20","v":1,"ts":"2026-11-18T16:06:17.455Z"}
+{"step":21,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:17.482Z"}
+{"step":22,"status":"running","remark":"Step 21","v":1,"ts":"2026-11-18T16:06:18.757Z"}
+{"step":22,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:18.782Z"}
+{"step":23,"status":"running","remark":"Step 22","v":1,"ts":"2026-11-18T16:06:20.036Z"}
+{"step":23,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:20.064Z"}
+{"step":24,"status":"running","remark":"Step 23","v":1,"ts":"2026-11-18T16:06:21.449Z"}
+{"step":24,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:21.478Z"}
+{"step":25,"status":"running","remark":"Step 24","v":1,"ts":"2026-11-18T16:06:22.667Z"}
+{"step":25,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row A, Seat 16, Front Stage\"; press_key \"Row A","v":1,"ts":"2026-11-18T16:06:30.132Z"}
+{"step":26,"status":"running","remark":"Step 25","v":1,"ts":"2026-11-18T16:06:31.371Z"}
+{"step":26,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:31.393Z"}
+{"step":27,"status":"running","remark":"Step 26","v":1,"ts":"2026-11-18T16:06:32.606Z"}
+{"step":27,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:32.627Z"}
+{"step":28,"status":"running","remark":"Step 27","v":1,"ts":"2026-11-18T16:06:33.810Z"}
+{"step":28,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:33.832Z"}
+{"step":29,"status":"running","remark":"Step 28","v":1,"ts":"2026-11-18T16:06:35.030Z"}
+{"step":29,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:35.049Z"}
+{"step":30,"status":"running","remark":"Step 29","v":1,"ts":"2026-11-18T16:06:36.297Z"}
+{"step":30,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:36.325Z"}
+{"step":31,"status":"running","remark":"Step 30","v":1,"ts":"2026-11-18T16:06:37.553Z"}
+{"step":31,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:37.575Z"}
+{"step":32,"status":"running","remark":"Step 31","v":1,"ts":"2026-11-18T16:06:38.775Z"}
+{"step":32,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:38.798Z"}
+{"step":33,"status":"running","remark":"Step 32","v":1,"ts":"2026-11-18T16:06:40.074Z"}
+{"step":33,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:40.102Z"}
+{"step":34,"status":"running","remark":"Step 33","v":1,"ts":"2026-11-18T16:06:41.338Z"}
+{"step":34,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row B, Seat 10, Front Stage\"; press_key \"Row B","v":1,"ts":"2026-11-18T16:06:49.513Z"}
+{"step":35,"status":"running","remark":"Step 34","v":1,"ts":"2026-11-18T16:06:50.740Z"}
+{"step":35,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:50.760Z"}
+{"step":36,"status":"running","remark":"Step 35","v":1,"ts":"2026-11-18T16:06:52.013Z"}
+{"step":36,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:52.039Z"}
+{"step":37,"status":"running","remark":"Step 36","v":1,"ts":"2026-11-18T16:06:53.281Z"}
+{"step":37,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:53.303Z"}
+{"step":38,"status":"running","remark":"Step 37","v":1,"ts":"2026-11-18T16:06:54.591Z"}
+{"step":38,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:54.615Z"}
+{"step":39,"status":"running","remark":"Step 38","v":1,"ts":"2026-11-18T16:06:55.854Z"}
+{"step":39,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:55.878Z"}
+{"step":40,"status":"running","remark":"Step 39","v":1,"ts":"2026-11-18T16:06:57.156Z"}
+{"step":40,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:57.181Z"}
+{"step":41,"status":"running","remark":"Step 40","v":1,"ts":"2026-11-18T16:06:58.465Z"}
+{"step":41,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:58.490Z"}
+{"step":42,"status":"running","remark":"Step 41","v":1,"ts":"2026-11-18T16:06:59.850Z"}
+{"step":42,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:06:59.881Z"}
+{"step":43,"status":"running","remark":"Step 42","v":1,"ts":"2026-11-18T16:07:01.151Z"}
+{"step":43,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row C, Seat 6, Front Stage\"; press_key \"Row C,","v":1,"ts":"2026-11-18T16:07:10.828Z"}
+{"step":44,"status":"running","remark":"Step 43","v":1,"ts":"2026-11-18T16:07:12.042Z"}
+{"step":44,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:12.065Z"}
+{"step":45,"status":"running","remark":"Step 44","v":1,"ts":"2026-11-18T16:07:13.283Z"}
+{"step":45,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:13.302Z"}
+{"step":46,"status":"running","remark":"Step 45","v":1,"ts":"2026-11-18T16:07:14.513Z"}
+{"step":46,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:14.537Z"}
+{"step":47,"status":"running","remark":"Step 46","v":1,"ts":"2026-11-18T16:07:15.753Z"}
+{"step":47,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:15.774Z"}
+{"step":48,"status":"running","remark":"Step 47","v":1,"ts":"2026-11-18T16:07:16.981Z"}
+{"step":48,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:17.002Z"}
+{"step":49,"status":"running","remark":"Step 48","v":1,"ts":"2026-11-18T16:07:18.276Z"}
+{"step":49,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:18.302Z"}
+{"step":50,"status":"running","remark":"Step 49","v":1,"ts":"2026-11-18T16:07:19.494Z"}
+{"step":50,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:19.516Z"}
+{"step":51,"status":"running","remark":"Step 50","v":1,"ts":"2026-11-18T16:07:20.729Z"}
+{"step":51,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:20.753Z"}
+{"step":52,"status":"running","remark":"Step 51","v":1,"ts":"2026-11-18T16:07:21.958Z"}
+{"step":52,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row D, Seat 6, Orchestra\"; press_key \"Row D, S","v":1,"ts":"2026-11-18T16:07:30.271Z"}
+{"step":53,"status":"running","remark":"Step 52","v":1,"ts":"2026-11-18T16:07:31.534Z"}
+{"step":53,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:31.558Z"}
+{"step":54,"status":"running","remark":"Step 53","v":1,"ts":"2026-11-18T16:07:32.790Z"}
+{"step":54,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:32.815Z"}
+{"step":55,"status":"running","remark":"Step 54","v":1,"ts":"2026-11-18T16:07:34.043Z"}
+{"step":55,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:34.066Z"}
+{"step":56,"status":"running","remark":"Step 55","v":1,"ts":"2026-11-18T16:07:35.269Z"}
+{"step":56,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:35.292Z"}
+{"step":57,"status":"running","remark":"Step 56","v":1,"ts":"2026-11-18T16:07:36.547Z"}
+{"step":57,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:36.573Z"}
+{"step":58,"status":"running","remark":"Step 57","v":1,"ts":"2026-11-18T16:07:37.771Z"}
+{"step":58,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:37.797Z"}
+{"step":59,"status":"running","remark":"Step 58","v":1,"ts":"2026-11-18T16:07:38.990Z"}
+{"step":59,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:39.012Z"}
+{"step":60,"status":"running","remark":"Step 59","v":1,"ts":"2026-11-18T16:07:40.247Z"}
+{"step":60,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:40.267Z"}
+{"step":61,"status":"running","remark":"Step 60","v":1,"ts":"2026-11-18T16:07:41.463Z"}
+{"step":61,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row E, Seat 5, Orchestra\"; press_key \"Row E, S","v":1,"ts":"2026-11-18T16:07:50.177Z"}
+{"step":62,"status":"running","remark":"Step 61","v":1,"ts":"2026-11-18T16:07:51.393Z"}
+{"step":62,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:51.414Z"}
+{"step":63,"status":"running","remark":"Step 62","v":1,"ts":"2026-11-18T16:07:52.623Z"}
+{"step":63,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:52.649Z"}
+{"step":64,"status":"running","remark":"Step 63","v":1,"ts":"2026-11-18T16:07:53.869Z"}
+{"step":64,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:53.890Z"}
+{"step":65,"status":"running","remark":"Step 64","v":1,"ts":"2026-11-18T16:07:55.120Z"}
+{"step":65,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:55.145Z"}
+{"step":66,"status":"running","remark":"Step 65","v":1,"ts":"2026-11-18T16:07:56.380Z"}
+{"step":66,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:56.402Z"}
+{"step":67,"status":"running","remark":"Step 66","v":1,"ts":"2026-11-18T16:07:57.619Z"}
+{"step":67,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:57.641Z"}
+{"step":68,"status":"running","remark":"Step 67","v":1,"ts":"2026-11-18T16:07:58.833Z"}
+{"step":68,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:07:58.859Z"}
+{"step":69,"status":"running","remark":"Step 68","v":1,"ts":"2026-11-18T16:08:00.090Z"}
+{"step":69,"status":"done","remark":"press_key: Press Space","v":1,"ts":"2026-11-18T16:08:00.135Z"}
+{"step":70,"status":"running","remark":"Step 69","v":1,"ts":"2026-11-18T16:08:01.352Z"}
+{"step":70,"status":"done","remark":"wait: queued plan (2 steps): press_key \"Row F, Seat 14, Orchestra\"; press_key \"Row F, ","v":1,"ts":"2026-11-18T16:08:07.870Z"}
+{"step":71,"status":"running","remark":"Step 70","v":1,"ts":"2026-11-18T16:08:09.108Z"}
+{"step":71,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:08:09.133Z"}
+{"step":72,"status":"running","remark":"Step 71","v":1,"ts":"2026-11-18T16:08:10.323Z"}
+{"step":72,"status":"done","remark":"press_key: Press Space","v":1,"ts":"2026-11-18T16:08:10.355Z"}
+{"step":73,"status":"running","remark":"Step 72","v":1,"ts":"2026-11-18T16:08:11.594Z"}
+{"step":73,"status":"done","remark":"press_key: PRIMARY: Book 2 seats in row F for Friday's show; role=button; text=\"Checkout\" |","v":1,"ts":"2026-11-18T16:08:24.702Z"}
+{"step":74,"status":"running","remark":"Step 73","v":1,"ts":"2026-11-18T16:08:25.983Z"}
+{"step":74,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row G, Seat 1, Orchestra\"; press_key \"Row G, S","v":1,"ts":"2026-11-18T16:08:57.737Z"}
+{"step":75,"status":"running","remark":"Step 74","v":1,"ts":"2026-11-18T16:08:59.007Z"}
+{"step":75,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:08:59.037Z"}
+{"step":76,"status":"running","remark":"Step 75","v":1,"ts":"2026-11-18T16:09:00.251Z"}
+{"step":76,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:00.273Z"}
+{"step":77,"status":"running","remark":"Step 76","v":1,"ts":"2026-11-18T16:09:01.514Z"}
+{"step":77,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:01.536Z"}
+{"step":78,"status":"running","remark":"Step 77","v":1,"ts":"2026-11-18T16:09:02.733Z"}
+{"step":78,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:02.762Z"}
+{"step":79,"status":"running","remark":"Step 78","v":1,"ts":"2026-11-18T16:09:04.033Z"}
+{"step":79,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:04.059Z"}
+{"step":80,"status":"running","remark":"Step 79","v":1,"ts":"2026-11-18T16:09:05.305Z"}
+{"step":80,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:05.327Z"}
+{"step":81,"status":"running","remark":"Step 80","v":1,"ts":"2026-11-18T16:09:06.557Z"}
+{"step":81,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:06.583Z"}
+{"step":82,"status":"running","remark":"Step 81","v":1,"ts":"2026-11-18T16:09:07.822Z"}
+{"step":82,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:07.848Z"}
+{"step":83,"status":"running","remark":"Step 82","v":1,"ts":"2026-11-18T16:09:09.057Z"}
+{"step":83,"status":"done","remark":"wait: queued plan (8 steps): press_key \"Row G, Seat 17, Orchestra\"; press_key \"Row G, ","v":1,"ts":"2026-11-18T16:09:19.395Z"}
+{"step":84,"status":"running","remark":"Step 83","v":1,"ts":"2026-11-18T16:09:20.614Z"}
+{"step":84,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:20.641Z"}
+{"step":85,"status":"running","remark":"Step 84","v":1,"ts":"2026-11-18T16:09:21.849Z"}
+{"step":85,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:21.873Z"}
+{"step":86,"status":"running","remark":"Step 85","v":1,"ts":"2026-11-18T16:09:23.103Z"}
+{"step":86,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:23.126Z"}
+{"step":87,"status":"running","remark":"Step 86","v":1,"ts":"2026-11-18T16:09:24.325Z"}
+{"step":87,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:24.349Z"}
+{"step":88,"status":"running","remark":"Step 87","v":1,"ts":"2026-11-18T16:09:25.614Z"}
+{"step":88,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:25.639Z"}
+{"step":89,"status":"running","remark":"Step 88","v":1,"ts":"2026-11-18T16:09:26.879Z"}
+{"step":89,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:26.900Z"}
+{"step":90,"status":"running","remark":"Step 89","v":1,"ts":"2026-11-18T16:09:28.134Z"}
+{"step":90,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:28.159Z"}
+{"step":91,"status":"running","remark":"Step 90","v":1,"ts":"2026-11-18T16:09:29.413Z"}
+{"step":91,"status":"done","remark":"press_key: Press Tab","v":1,"ts":"2026-11-18T16:09:29.443Z"}
+{"step":92,"status":"running","remark":"Step 91","v":1,"ts":"2026-11-18T16:09:30.670Z"}
+{"step":92,"status":"failed","remark":"wait: Waiting 1000 ms","v":1,"ts":"2026-11-18T16:09:44.620Z"}
+{"type":"coverage","status":"skipped","reason":"not_assurance_project","pack":"/home/aldridge/.testmuai/kaneai/sessions/5c40b166-cc29-450d-8c67-4381165faa9c/evidence/30a7d210-8caa-4950-a9ec-19be93fd11bc.evidence","v":1,"ts":"2026-11-18T16:10:05.725Z"}
+{"type":"run_end","status":"failed","summary":"The automation spent its remaining keyboard actions navigating additional seats, ending at Row I seat 2 instead of proceeding to Checkout. The evidence shows it had already planned actions for Row F seats 14 and 15, then planned further actions beginning with Row G seats.\nAfter selecting Row F seats 14 and 15, stop traversing the seat grid, verify the selection, and use the shortest available keyboard route to Checkout. Budget enough actions for the full keyboard-only path.","one_liner":"The run did not reach checkout because it kept moving through seat controls after targeting the requested Row F seats.","final_state":{},"reason":"Keyboard focus is at Row I seat 2, with insufficient action budget to tab through remaining seats to Checkout.","duration":286.9,"bifurcated":false,"total_runs":1,"context":{"memory":{},"variables":{},"pointer":"(failed) The run did not reach checkout because it kept moving through seat controls after targeting the requested Row F seats."},"credits_consumed":42.80751050000001,"session_dir":"/home/aldridge/.testmuai/kaneai/sessions/5c40b166-cc29-450d-8c67-4381165faa9c","run_dir":"/home/aldridge/.testmuai/kaneai/sessions/5c40b166-cc29-450d-8c67-4381165faa9c/runs/0","result_code":750,"reason_code":"assertion_error.step_not_achievable","per_flow_metadata":[{"result_code":"750","reason_code":"assertion_error.step_not_achievable","error_message":"Keyboard focus is at Row I seat 2, with insufficient action budget to tab through remaining seats to Checkout.","summary":"The automation spent its remaining keyboard actions navigating additional seats, ending at Row I seat 2 instead of proceeding to Checkout. The evidence shows it had already planned actions for Row F seats 14 and 15, then planned further actions beginning with Row G seats.\nAfter selecting Row F seats 14 and 15, stop traversing the seat grid, verify the selection, and use the shortest available keyboard route to Checkout. Budget enough actions for the full keyboard-only path.","one_liner":"The run did not reach checkout because it kept moving through seat controls after targeting the requested Row F seats.","credits_consumed":42.80751050000001}],"run_id":"run-0","verdict":{"confirmed":false,"status":"broken","family":"automation_bug","category":"agent_misstep","category_proposal":"","severity":"minor","root_cause":"The automation spent its remaining keyboard actions navigating additional seats, ending at Row I seat 2 instead of proceeding to Checkout. The evidence shows it had already planned actions for Row F seats 14 and 15, then planned further actions beginning with Row G seats.","agent_fault_assessment":"The agent caused the outcome by continuing a long keyboard-navigation sequence through extra seat controls rather than confirming the requested seats and moving directly to Checkout. There is no cited product error, rejected valid action, network failure, or page contradiction showing that the application prevented completion.","bug_title":"Seat-selection navigation exhausted the action budget","signals":[],"confidence":0.9,"suggestion":"After selecting Row F seats 14 and 15, stop traversing the seat grid, verify the selection, and use the shortest available keyboard route to Checkout. Budget enough actions for the full keyboard-only path.","one_liner":"The run did not reach checkout because it kept moving through seat controls after targeting the requested Row F seats.","relevant_steps":[69,73,90],"culprit_step":"0-90","credits_consumed":4.88765,"mode":"terminal"},"test_url":"https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QPF11NEA1106Q9JQXQV19B/dashboard/share/US_ROYLPQUG72A2BJ30YY8PRIMMV1DLL8GNZBMHCE64Y9H0SBSF6B4K5P0512F24KEX?type=summary&agentView=true&fqdn=summary-page","coverage":{"status":"skipped"},"v":1,"ts":"2026-11-18T16:10:05.725Z"}

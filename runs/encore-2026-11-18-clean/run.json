@@ -1,0 +1,266 @@
+{
+  "id": "encore-2026-11-18-clean",
+  "title": "Encore · book two seats, eyes closed",
+  "createdAt": "2026-11-18T15:56:12.626Z",
+  "url": "http://127.0.0.1:4310/",
+  "task": "Book 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.",
+  "expect": "You're going! Order #ENC-4821 · Row F · Seats 14–15",
+  "app": {
+    "name": "Encore",
+    "path": "apps/encore",
+    "baseline": "encore-baseline-v2",
+    "commit": "a1dbe7294c8935e4165bf44288061ad0f77f1beb"
+  },
+  "kaneVersion": "0.10.6",
+  "generator": {
+    "tool": "blindrun demo",
+    "version": "0.1.0",
+    "params": {
+      "lanes": {
+        "sighted": {
+          "maxSteps": 40
+        },
+        "blind": {
+          "maxSteps": 100
+        },
+        "timeout": 900,
+        "assertionMode": "dom",
+        "bugDetection": "continue"
+      },
+      "maxAttempts": 3,
+      "confirm": true,
+      "agent": {
+        "model": "default"
+      }
+    }
+  },
+  "sequence": [
+    {
+      "kind": "lane",
+      "lane": "sighted",
+      "dir": "sighted",
+      "t0": 182830,
+      "t1": 356041
+    },
+    {
+      "kind": "lane",
+      "lane": "blind",
+      "dir": "blind",
+      "t0": 356042,
+      "t1": 509314
+    },
+    {
+      "kind": "fix",
+      "attempt": 1,
+      "dir": "fix-1",
+      "t0": 509316,
+      "t1": 525185
+    },
+    {
+      "kind": "lane",
+      "lane": "blind",
+      "dir": "fix-1/recheck",
+      "t0": 835030,
+      "t1": 1145630,
+      "role": "recheck",
+      "of": "fix-1"
+    },
+    {
+      "kind": "fix",
+      "attempt": 2,
+      "dir": "fix-2",
+      "t0": 1145632,
+      "t1": 1164893
+    },
+    {
+      "kind": "lane",
+      "lane": "blind",
+      "dir": "fix-2/recheck",
+      "t0": 1573664,
+      "t1": 1742538,
+      "role": "recheck",
+      "of": "fix-2"
+    },
+    {
+      "kind": "fix",
+      "attempt": 3,
+      "dir": "fix-3",
+      "t0": 1742539,
+      "t1": 1759012
+    },
+    {
+      "kind": "lane",
+      "lane": "blind",
+      "dir": "fix-3/recheck",
+      "t0": 2104945,
+      "t1": 2555476,
+      "role": "recheck",
+      "of": "fix-3"
+    }
+  ],
+  "kane": {
+    "runs": 11,
+    "credits": 450.93,
+    "lanes": {
+      "runs": 8,
+      "credits": 413.99
+    },
+    "analyzer": {
+      "runs": 2,
+      "credits": 22.64
+    },
+    "explore": {
+      "runs": 1,
+      "credits": 14.3
+    }
+  },
+  "outcome": {
+    "blindBefore": "failed",
+    "blindAfter": "failed",
+    "barriers": [
+      {
+        "id": "B1",
+        "wcag": "2.1.1",
+        "title": "Seat map seats are click-only <div>s",
+        "planted": true,
+        "foundBy": "blind",
+        "kane": {
+          "analyzerBefore": false,
+          "analyzerAfter": true,
+          "blindPass": false
+        },
+        "audit": {
+          "before": true,
+          "after": false
+        },
+        "status": "fixed",
+        "evidence": [
+          "analyzer"
+        ],
+        "fixed": true
+      },
+      {
+        "id": "B2",
+        "wcag": "4.1.2",
+        "title": "Ticket quantity − / + buttons have no accessible name",
+        "planted": true,
+        "foundBy": "analyzer",
+        "kane": {
+          "analyzerBefore": false,
+          "analyzerAfter": false,
+          "blindPass": null
+        },
+        "audit": {
+          "before": true,
+          "after": true
+        },
+        "status": "open",
+        "evidence": [],
+        "fixed": false
+      },
+      {
+        "id": "B3",
+        "wcag": "2.1.1",
+        "title": "Date picker is a mouse-only carousel of <div>s",
+        "planted": true,
+        "foundBy": "blind",
+        "kane": {
+          "analyzerBefore": false,
+          "analyzerAfter": true,
+          "blindPass": false
+        },
+        "audit": {
+          "before": true,
+          "after": false
+        },
+        "status": "fixed",
+        "evidence": [
+          "analyzer"
+        ],
+        "fixed": true
+      },
+      {
+        "id": "B4",
+        "wcag": "2.4.3",
+        "title": "Checkout modal does not take focus; close button unlabeled",
+        "planted": true,
+        "foundBy": "analyzer",
+        "kane": {
+          "analyzerBefore": false,
+          "analyzerAfter": false,
+          "blindPass": null
+        },
+        "audit": {
+          "before": true,
+          "after": true
+        },
+        "status": "open",
+        "evidence": [],
+        "fixed": false
+      },
+      {
+        "id": "B5",
+        "wcag": "1.3.1",
+        "title": "Card fields are labelled by placeholder only",
+        "planted": true,
+        "foundBy": "analyzer",
+        "kane": {
+          "analyzerBefore": false,
+          "analyzerAfter": false,
+          "blindPass": null
+        },
+        "audit": {
+          "before": true,
+          "after": true
+        },
+        "status": "open",
+        "evidence": [],
+        "fixed": false
+      },
+      {
+        "id": "B6",
+        "wcag": "1.4.3",
+        "title": "Tier prices are low-contrast text",
+        "planted": true,
+        "foundBy": "analyzer",
+        "kane": {
+          "analyzerBefore": false,
+          "analyzerAfter": false,
+          "blindPass": null
+        },
+        "audit": {
+          "before": true,
+          "after": true
+        },
+        "status": "open",
+        "evidence": [],
+        "fixed": false
+      }
+    ]
+  },
+  "explore": {
+    "label": "Kane's raw axe-core findings from kane-cli explore (not confirmed by Kane, not mapped to the planted barriers)",
+    "stopReason": "budget_leases",
+    "credits": 14.29679,
+    "findings": [
+      {
+        "axeRule": "button-name",
+        "title": "Buttons must have discernible text (2 elements on 127.0.0.1:4310/)",
+        "severity": "high",
+        "confirmed": false
+      },
+      {
+        "axeRule": "color-contrast",
+        "title": "Elements must meet minimum color contrast ratio thresholds (14 elements on 127.0.0.1:4310/)",
+        "severity": "medium",
+        "confirmed": false
+      },
+      {
+        "axeRule": "scrollable-region-focusable",
+        "title": "Scrollable region must have keyboard access (1 element on 127.0.0.1:4310/)",
+        "severity": "medium",
+        "confirmed": false
+      }
+    ]
+  }
+}

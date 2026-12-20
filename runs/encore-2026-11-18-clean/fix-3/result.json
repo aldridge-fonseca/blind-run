@@ -1,0 +1,32 @@
+{
+  "attempt": 3,
+  "agent": {
+    "exitCode": 0,
+    "turns": 7,
+    "durationMs": 15554,
+    "costUsd": 0.0703491,
+    "summary": "I changed the seat map so Row F is reachable with Tab. I couldn't run anything, so none of it has been tested, including Kane's rerun.\n\n- **Cause:** the seat map had a single Tab stop, the first open seat, and every other seat had `tabindex=-1`. Row F could only be reached with arrow keys, and Kane's arrow presses didn't land there.\n- **Change in `components/SeatMap.tsx`:** each row now has its own Tab stop on one open seat. Tab steps from row to row, so Row F is about six Tabs away. Left and right arrows then move within the row to seats 14 and 15, and Enter or Space selects a seat. Up and down arrows still move between rows. Each row remembers the seat you last focused.\n- **Change in `index.css`:** I added a `.seat:focus-visible` style, a 3px white outline, so the focused seat is clearly marked.\n\n**Risks:**\n- Seats are still `div role=\"button\"`, which is unchanged from before.\n- Attempt 1 failed because checkout needed 64 Tab stops after Row F15. I didn't touch the checkout form, so that step count is unchanged.\n- Arrow navigation also failed in attempt 1, and I haven't found why. If Kane's arrow presses still don't move focus, that is the next thing to look at."
+  },
+  "files": [
+    "apps/encore/src/components/SeatMap.tsx",
+    "apps/encore/src/index.css"
+  ],
+  "status": "failed",
+  "resultCode": 710,
+  "credits": 133.826,
+  "durationMs": 433300,
+  "tries": [
+    {
+      "dir": "fix-3",
+      "status": "failed",
+      "resultCode": 750,
+      "family": "automation_bug"
+    },
+    {
+      "dir": "fix-3/recheck",
+      "status": "failed",
+      "resultCode": 710,
+      "family": "automation_bug"
+    }
+  ]
+}

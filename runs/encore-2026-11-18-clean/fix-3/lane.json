@@ -1,0 +1,49 @@
+{
+  "lane": "blind",
+  "status": "failed",
+  "resultCode": 750,
+  "reasonCode": "assertion_error.step_not_achievable",
+  "durationMs": 324487,
+  "kaneDurationMs": 324300,
+  "steps": 81,
+  "credits": 58.566,
+  "verdict": {
+    "confirmed": false,
+    "status": "broken",
+    "family": "automation_bug",
+    "category": "agent_misstep",
+    "category_proposal": "",
+    "severity": "major",
+    "root_cause": "The automation queued two actions labeled \"Remove seat F15\" and then proceeded without confirming that both required seats, F14 and F15, were selected. The final assertion correctly caught that the completed order did not meet the requested seat pair.",
+    "agent_fault_assessment": "The agent caused the outcome by targeting F15 for removal twice and failing to read back the selected-seat state before checkout. The supplied evidence does not show that the application ignored a correct action, displayed incorrect seat data, or otherwise malfunctioned.",
+    "bug_title": "Automation removed the wrong seat selection",
+    "signals": [],
+    "confidence": 0.93,
+    "suggestion": "Update the booking flow to verify the selected seats by accessible page text immediately before checkout, and stop or return to seat selection unless it reads exactly Row F, Seats 14–15.",
+    "one_liner": "The run completed checkout with only F15 because the automation did not preserve and verify the required F14–F15 selection before continuing.",
+    "relevant_steps": [
+      64,
+      79
+    ],
+    "culprit_step": "0-64",
+    "credits_consumed": 4.827349999999999,
+    "mode": "terminal"
+  },
+  "reason": "The completed booking confirmed only seat F15, not the required seats 14–15.",
+  "oneLiner": "The run completed checkout with only F15 because the automation did not preserve and verify the required F14–F15 selection before continuing.",
+  "testUrl": "https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QQMNTGQWG2B503CBDCFCN0/dashboard/share/US_4GKEG53E1HM4IRKT44YQUNDZ2RNLHWKVDTFDWHSOHW0OFCMOC3WZLKGALOA6HYXS?type=summary&agentView=true&fqdn=summary-page",
+  "startedAt": "2026-11-18T16:25:33.956Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "objective": "You are a blind user who navigates with the keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys).\nThe mouse does not work and the screen is black.\nBook 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify, by reading the page text as a screen reader would, that the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\".",
+  "params": {
+    "maxSteps": 100,
+    "timeout": 900,
+    "assertionMode": "dom",
+    "bugDetection": "continue"
+  },
+  "exitCode": 1,
+  "kaneVersion": "0.10.6"
+}

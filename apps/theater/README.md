@@ -5,9 +5,9 @@ The replay viewer for Blind Run. It plays a recorded run directory as a split-sc
 1. **Task:** what Kane CLI was asked to do.
 2. **Race:** the sighted run (screencast, Kane's steps) next to the blind run (black screen, what the screen reader said, Kane's keystrokes).
 3. **Verdict:** Kane's `run_end` verdict, every field quoted verbatim from `kane.ndjson`.
-4. **Fix:** the coding agent's real `diff.patch`, typed in.
-5. **Rerun:** the blind run again after the fix.
-6. **Result:** blind completion time before and after, barriers by WCAG criterion, credits, and links to the raw files.
+4. **Fix attempts:** the coding agent's real prompts, diffs and outcomes.
+5. **Reruns:** every recorded blind re-test, including rechecks and failures.
+6. **Result:** blind completion evidence before and after the attempts, barriers by WCAG criterion, credits, and links to the raw files.
 
 Everything plays from static files. No API keys, no Kane CLI and no network are needed.
 
@@ -48,6 +48,7 @@ The Theater is operable by keyboard and screen reader: a skip link, labelled lan
 ## Honesty rules
 
 - Verdict text is quoted from Kane's NDJSON, never paraphrased.
+- A failed final blind lane is shown as failed; the final agent state is not labelled as a proven fix.
 - Idle gaps between Kane steps are fast-forwarded by default (press T for real time). Lane clocks always show real elapsed time, and say when idle time is being skipped.
 - When a blind lane's frames are the black screen Kane actually saw, "reveal" shows the layout from the sighted run and says so.
 
@@ -59,4 +60,5 @@ The Theater is operable by keyboard and screen reader: a skip link, labelled lan
 | `pnpm --filter theater test:keys` | keyboard, deep-link and audio smoke test |
 | `pnpm --filter theater shoot <out> <runId> <moment...>` | 1920×1080 screenshots of moments |
 | `pnpm --filter theater record <out> <runId> [from] [seconds]` | presentation-mode frame sequence for video |
+| `node apps/theater/scripts/contact-sheet.mjs <framesDir> <out.png>` | contact sheet for a recorded frame sequence |
 | `pnpm --filter theater fixture` | rebuild `fixtures/sample-run` |

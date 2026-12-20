@@ -7,7 +7,6 @@ interface StepperProps {
   onChange: (n: number) => void;
 }
 
-// PLANTED BARRIER B2: icon-only +/− buttons with no accessible name (a screen reader just says "button").
 export function QuantityStepper({ value, onChange }: StepperProps) {
   const btn =
     'grid h-10 w-10 place-items-center rounded-full border border-white/12 bg-white/[0.04] text-white transition hover:border-white/30 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30';

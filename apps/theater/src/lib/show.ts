@@ -66,7 +66,7 @@ export type LaneView = { lane: Lane; warp: Warp };
 type Base = { id: string; title: string; short: string; start: number; end: number };
 export type Chapter =
   | (Base & { kind: 'intro' })
-  | (Base & { kind: 'race'; round: number; sighted: LaneView | null; blind: LaneView | null })
+  | (Base & { kind: 'race'; round: number; sighted: LaneView | null; blind: LaneView | null; role?: BlindRole })
   | (Base & { kind: 'verdict'; lane: Lane; attempt: number })
   | (Base & { kind: 'fix'; fix: Fix; typingMs: number })
   | (Base & { kind: 'end' });
@@ -100,16 +100,15 @@ export function buildShow(run: Run, trim: boolean): Show {
 
   let round = 0;
   let fixCount = 0;
-  const race = (blind: Lane) => {
+  const race = (blind: Lane, role?: BlindRole) => {
     round++;
     const s = view(sighted);
     const b = view(blind)!;
     const dur = Math.max(s?.warp.duration ?? 0, b.warp.duration) + RACE_TAIL;
     const first = round === 1;
-    push(
-      { kind: 'race', id: first ? 'race' : round === 2 ? 'rerun' : `rerun-${round - 1}`, title: first ? 'Sighted vs. blind' : 'Blind rerun', short: first ? 'Race' : 'Rerun', round, sighted: s, blind: b },
-      dur,
-    );
+    const title = first ? 'Sighted vs. blind' : role === 'recheck' ? 'Blind rerun · re-verify' : role === 'confirm' ? 'Blind rerun · confirmation' : 'Blind rerun';
+    const short = first ? 'Race' : role === 'recheck' ? 'Re-verify' : role === 'confirm' ? 'Confirm' : 'Rerun';
+    push({ kind: 'race', id: first ? 'race' : round === 2 ? 'rerun' : `rerun-${round - 1}`, title, short, round, sighted: s, blind: b, role }, dur);
     if (blind.status === 'failed') {
       push({ kind: 'verdict', id: round === 1 ? 'verdict' : `verdict-${round}`, title: 'Kane verdict', short: 'Verdict', lane: blind, attempt: round }, VERDICT);
     }
@@ -120,7 +119,7 @@ export function buildShow(run: Run, trim: boolean): Show {
       const typingMs = fixTypingMs(lane.fix);
       push({ kind: 'fix', id: fixCount > 1 ? `fix-${fixCount}` : 'fix', title: `Agent fixing${lane.fix.attempt > 1 ? ` · attempt ${lane.fix.attempt}` : ''}`, short: 'Fix', fix: lane.fix, typingMs }, typingMs + 7000);
     }
-    if (lane.lane && lane.shown) race(lane.lane);
+    if (lane.lane && lane.shown) race(lane.lane, lane.role);
   }
   if (!blindItems.length && sighted) {
     push({ kind: 'race', id: 'race', title: 'Sighted run', short: 'Run', round: 1, sighted: view(sighted), blind: null }, view(sighted)!.warp.duration + RACE_TAIL);
@@ -167,11 +166,13 @@ function sightedLane(run: Run): Lane | null {
   return item ? run.lanes.get(item.dir) ?? null : null;
 }
 
-type BlindStep = { lane: Lane | null; fix: Fix | null; shown: boolean };
+export type BlindRole = 'recheck' | 'confirm';
+type BlindStep = { lane: Lane | null; fix: Fix | null; shown: boolean; role?: BlindRole };
 
 /**
- * Blind attempts in order: standalone blind lanes, and reruns the engine recorded inside fix-N/.
- * A passing rerun inside a fix is not replayed when a later standalone blind lane confirms it.
+ * Every blind attempt in order: standalone blind lanes, reruns the engine recorded inside fix-N/, and the
+ * re-verifications and confirmations it recorded after them. Every Kane run is replayed, pass or fail.
+ * (Only an older layout, a fix followed by a separate untagged "blind-after" lane, skips a duplicate pass.)
  */
 export function blindTimeline(run: Run): BlindStep[] {
   const out: BlindStep[] = [];
@@ -179,18 +180,34 @@ export function blindTimeline(run: Run): BlindStep[] {
     if (item.kind === 'fix') {
       const fix = run.fixes.get(item.dir);
       if (!fix) return;
-      const laterBlind = run.sequence.slice(i + 1).some((s) => s.kind === 'lane' && s.lane === 'blind' && run.lanes.has(s.dir));
-      out.push({ fix, lane: fix.lane, shown: !!fix.lane && (fix.lane.status === 'failed' || !laterBlind) });
+      const laterPlain = run.sequence.slice(i + 1).some((s) => s.kind === 'lane' && s.lane === 'blind' && !s.role && run.lanes.has(s.dir));
+      out.push({ fix, lane: fix.lane, shown: !!fix.lane && (fix.lane.status === 'failed' || !laterPlain) });
     } else if (item.lane === 'blind' && run.lanes.has(item.dir)) {
-      out.push({ fix: null, lane: run.lanes.get(item.dir)!, shown: true });
+      out.push({ fix: null, lane: run.lanes.get(item.dir)!, shown: true, role: item.role });
     }
   });
   return out;
 }
 
+/** Every blind Kane run in order, with its role, for the end card's attempt strip. */
+export function blindAttempts(run: Run) {
+  let fix = 0;
+  return blindTimeline(run).flatMap((b) => {
+    if (b.fix) fix = b.fix.attempt;
+    if (!b.lane || !b.shown) return [];
+    const code = b.lane.runEnd?.result_code ?? b.lane.meta?.resultCode ?? null;
+    const label = !fix ? 'before fix' : b.role === 'recheck' ? 're-verify' : b.role === 'confirm' ? 'confirm' : `after fix ${fix}`;
+    const out = [{ dir: b.lane.dir, label, status: b.lane.status as string, code, family: b.lane.runEnd?.verdict?.family ?? null, replayed: true }];
+    // Older runs kept a first try that Kane blamed on itself only in result.json; list it so no Kane run is hidden.
+    const first = (b.fix?.result?.recheck as { first?: { resultCode?: number } } | undefined)?.first;
+    if (first) out.unshift({ dir: `${b.fix!.dir}/discarded-try`, label: `after fix ${fix}, first try`, status: 'failed', code: first.resultCode ?? null, family: 'automation_bug', replayed: false });
+    return out;
+  });
+}
+
 /** Facts for the end card. */
 export function outcome(run: Run) {
-  const blinds = blindTimeline(run).filter((b) => b.lane).map((b) => b.lane!);
+  const blinds = blindTimeline(run).filter((b) => b.lane && b.shown).map((b) => b.lane!);
   const sighted = sightedLane(run);
   const first = blinds[0] ?? null;
   const last = blinds.at(-1) ?? null;

@@ -1,0 +1,4 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+Running on: Desktop · Chrome
+evidence: view locally with `kane-cli evidence serve /home/aldridge/.testmuai/kaneai/sessions/4a5871a6-16d9-43ac-883b-f687af052951/evidence/79a4ba6d-cdb3-4f97-882c-498b738025b5.evidence`

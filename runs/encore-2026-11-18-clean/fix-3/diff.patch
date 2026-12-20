@@ -1,0 +1,54 @@
+diff --git a/apps/encore/src/components/SeatMap.tsx b/apps/encore/src/components/SeatMap.tsx
+index f5a6bfb..cc8c111 100644
+--- a/apps/encore/src/components/SeatMap.tsx
++++ b/apps/encore/src/components/SeatMap.tsx
+@@ -42,9 +42,22 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
+   );
+   const hoverPos = hover ? place(ROWS.indexOf(hover.row), hover.number) : null;
+   const mapRef = useRef<HTMLDivElement>(null);
+-  const [activeId, setActiveId] = useState<string | null>(null);
++  const [activeByRow, setActiveByRow] = useState<Record<string, string>>({});
+   const open = useMemo(() => seats.filter((s) => !s.sold), [seats]);
+-  const tabStop = open.find((s) => s.id === activeId)?.id ?? open[0]?.id ?? null;
++  // One tab stop per row so Tab reaches every row quickly; arrows move within the row.
++  const tabStops = useMemo(() => {
++    const set = new Set<string>();
++    for (const r of ROWS) {
++      const inRow = open.filter((s) => s.row === r).sort((a, b) => a.number - b.number);
++      const chosen = inRow.find((s) => s.id === activeByRow[r]) ?? inRow[0];
++      if (chosen) set.add(chosen.id);
++    }
++    return set;
++  }, [open, activeByRow]);
++  const setActiveId = (id: string) => {
++    const s = open.find((o) => o.id === id);
++    if (s) setActiveByRow((prev) => ({ ...prev, [s.row]: id }));
++  };
+ 
+   const moveFocus = (from: Seat, key: string): boolean => {
+     const rowIdx = ROWS.indexOf(from.row);
+@@ -149,7 +162,7 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
+               className={`seat ${cls}`}
+               style={{ left: pctX(x), top: pctY(y), width: pctX(SEAT_SIZE), ['--tier' as string]: seat.tier.color, ['--rot' as string]: `${rot}deg` }}
+               role="button"
+-              tabIndex={seat.sold || locked ? -1 : seat.id === tabStop ? 0 : -1}
++              tabIndex={seat.sold || locked ? -1 : tabStops.has(seat.id) ? 0 : -1}
+               aria-disabled={seat.sold || locked}
+               aria-pressed={isSel}
+               aria-label={`Row ${seat.row}, Seat ${seat.number}, ${seat.sold ? 'unavailable' : seat.tier.name}`}
+diff --git a/apps/encore/src/index.css b/apps/encore/src/index.css
+index 23142aa..424f050 100644
+--- a/apps/encore/src/index.css
++++ b/apps/encore/src/index.css
+@@ -180,6 +180,11 @@ body {
+   color: transparent;
+   cursor: not-allowed;
+ }
++.seat:focus-visible {
++  outline: 3px solid #fff;
++  outline-offset: 3px;
++  z-index: 6;
++}
+ .seat-map.is-locked .seat {
+   filter: grayscale(1) brightness(0.55);
+   pointer-events: none;

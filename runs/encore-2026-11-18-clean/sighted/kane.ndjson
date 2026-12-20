@@ -1,0 +1,54 @@
+{"type":"stream_start","cli_version":"0.10.6","surface":"run","pid":1433484,"v":1,"ts":"2026-11-18T15:59:16.648Z"}
+{"type":"recording_state","enabled":true,"session_id":"4a5871a6-16d9-43ac-883b-f687af052951","persist":false,"v":1,"ts":"2026-11-18T15:59:16.661Z"}
+{"type":"skill_update_available","current":null,"latest":"0.1.4","install_cmd":"kane-cli install skill","v":1,"ts":"2026-11-18T15:59:17.827Z"}
+{"type":"bifurcation","flows":["Navigate to http://127.0.0.1:4310/ then Book 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\"."],"count":1,"v":1,"ts":"2026-11-18T15:59:27.080Z"}
+{"step":2,"status":"running","remark":"Step 1","v":1,"ts":"2026-11-18T15:59:28.446Z"}
+{"step":2,"status":"done","remark":"navigate: Navigate to http://127.0.0.1:4310/","v":1,"ts":"2026-11-18T15:59:28.450Z"}
+{"step":3,"status":"running","remark":"Step 2","v":1,"ts":"2026-11-18T15:59:33.042Z"}
+{"step":3,"status":"done","remark":"wait: queued plan (3 steps): click \"generic\"; click \"generic\"; click \"generic\"","v":1,"ts":"2026-11-18T15:59:42.094Z"}
+{"step":4,"status":"running","remark":"Step 3","v":1,"ts":"2026-11-18T15:59:43.520Z"}
+{"step":4,"status":"done","remark":"scroll: Scroll target into view","v":1,"ts":"2026-11-18T15:59:43.717Z"}
+{"step":5,"status":"running","remark":"Step 4","v":1,"ts":"2026-11-18T15:59:44.998Z"}
+{"step":5,"status":"done","remark":"click: Click \"generic\"","v":1,"ts":"2026-11-18T15:59:45.897Z"}
+{"step":6,"status":"running","remark":"Step 5","v":1,"ts":"2026-11-18T15:59:47.280Z"}
+{"step":6,"status":"done","remark":"scroll: Scroll target into view","v":1,"ts":"2026-11-18T15:59:47.432Z"}
+{"step":7,"status":"running","remark":"Step 6","v":1,"ts":"2026-11-18T15:59:49.135Z"}
+{"step":7,"status":"done","remark":"click: Click \"generic\"","v":1,"ts":"2026-11-18T15:59:50.078Z"}
+{"step":8,"status":"running","remark":"Step 7","v":1,"ts":"2026-11-18T15:59:52.007Z"}
+{"step":8,"status":"done","remark":"click: Click \"generic\"","v":1,"ts":"2026-11-18T15:59:53.094Z"}
+{"step":9,"status":"running","remark":"Step 8","v":1,"ts":"2026-11-18T15:59:54.572Z"}
+{"step":9,"status":"done","remark":"click: Clicking seat F14 for Friday show booking","v":1,"ts":"2026-11-18T16:00:06.795Z"}
+{"step":10,"status":"running","remark":"Step 9","v":1,"ts":"2026-11-18T16:00:08.341Z"}
+{"step":10,"status":"done","remark":"wait: queued plan (2 steps): click \"generic\"; click \"Checkout\"","v":1,"ts":"2026-11-18T16:00:16.113Z"}
+{"step":11,"status":"running","remark":"Step 10","v":1,"ts":"2026-11-18T16:00:17.450Z"}
+{"step":11,"status":"done","remark":"click: Click \"generic\"","v":1,"ts":"2026-11-18T16:00:18.415Z"}
+{"step":12,"status":"running","remark":"Step 11","v":1,"ts":"2026-11-18T16:00:20.111Z"}
+{"step":12,"status":"done","remark":"click: Click \"Checkout\"","v":1,"ts":"2026-11-18T16:00:21.264Z"}
+{"step":13,"status":"running","remark":"Step 12","v":1,"ts":"2026-11-18T16:00:23.285Z"}
+{"step":13,"status":"done","remark":"click: Clicking close checkout dialog button","v":1,"ts":"2026-11-18T16:00:36.351Z"}
+{"step":14,"status":"running","remark":"Step 13","v":1,"ts":"2026-11-18T16:00:37.830Z"}
+{"step":14,"status":"done","remark":"click: Clicking plus button to increase seat quantity in booking summary","v":1,"ts":"2026-11-18T16:00:46.171Z"}
+{"step":15,"status":"running","remark":"Step 14","v":1,"ts":"2026-11-18T16:00:47.689Z"}
+{"step":15,"status":"done","remark":"click: Clicking seat F14 for Friday's show","v":1,"ts":"2026-11-18T16:00:55.994Z"}
+{"step":16,"status":"running","remark":"Step 15","v":1,"ts":"2026-11-18T16:00:57.376Z"}
+{"step":16,"status":"done","remark":"click: Clicking the Checkout button to complete the purchase","v":1,"ts":"2026-11-18T16:01:06.128Z"}
+{"step":17,"status":"running","remark":"Step 16","v":1,"ts":"2026-11-18T16:01:08.378Z"}
+{"step":17,"status":"done","remark":"wait: queued plan (6 steps): type \"Full name\"; type \"Email for your tickets\"; type \"Ca","v":1,"ts":"2026-11-18T16:01:16.863Z"}
+{"step":18,"status":"running","remark":"Step 17","v":1,"ts":"2026-11-18T16:01:19.383Z"}
+{"step":18,"status":"done","remark":"type: Type \"Alex Rivera\" into \"Full name\"","v":1,"ts":"2026-11-18T16:01:20.109Z"}
+{"step":19,"status":"running","remark":"Step 18","v":1,"ts":"2026-11-18T16:01:22.256Z"}
+{"step":19,"status":"done","remark":"type: Type \"alex@example.com\" into \"Email for your tickets\"","v":1,"ts":"2026-11-18T16:01:22.963Z"}
+{"step":20,"status":"running","remark":"Step 19","v":1,"ts":"2026-11-18T16:01:25.007Z"}
+{"step":20,"status":"done","remark":"type: Type \"4242 4242 4242 4242\" into \"Card number\"","v":1,"ts":"2026-11-18T16:01:25.605Z"}
+{"step":21,"status":"running","remark":"Step 20","v":1,"ts":"2026-11-18T16:01:28.084Z"}
+{"step":21,"status":"done","remark":"type: Type \"12/30\" into \"MM / YY\"","v":1,"ts":"2026-11-18T16:01:28.660Z"}
+{"step":22,"status":"running","remark":"Step 21","v":1,"ts":"2026-11-18T16:01:31.163Z"}
+{"step":22,"status":"done","remark":"type: Type \"123\" into \"CVC\"","v":1,"ts":"2026-11-18T16:01:31.753Z"}
+{"step":23,"status":"running","remark":"Step 22","v":1,"ts":"2026-11-18T16:01:33.777Z"}
+{"step":23,"status":"done","remark":"click: Click \"Pay $283.00\"","v":1,"ts":"2026-11-18T16:01:34.838Z"}
+{"step":24,"status":"running","remark":"Step 23","v":1,"ts":"2026-11-18T16:01:36.222Z"}
+{"step":24,"status":"done","remark":"analyze: the page says \"You\\","v":1,"ts":"2026-11-18T16:01:51.335Z"}
+{"step":25,"status":"running","remark":"Step 24","v":1,"ts":"2026-11-18T16:01:52.321Z"}
+{"step":25,"status":"done","remark":"assert: the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\"","v":1,"ts":"2026-11-18T16:01:52.331Z"}
+{"type":"coverage","status":"skipped","reason":"not_assurance_project","pack":"/home/aldridge/.testmuai/kaneai/sessions/4a5871a6-16d9-43ac-883b-f687af052951/evidence/79a4ba6d-cdb3-4f97-882c-498b738025b5.evidence","v":1,"ts":"2026-11-18T16:02:06.973Z"}
+{"type":"run_end","status":"passed","summary":"Booked two seats in Row F for Friday’s show.\nCompleted checkout using the provided Alex Rivera contact details and test card.\nThe purchase was confirmed: “You're going! Order #ENC-4821 · Row F · Seats 14–15.”","one_liner":"booked two Row F seats for Friday’s show on the ticket booking site","final_state":{"url":"http://127.0.0.1:4310/","booking_confirmation_message":"You're going! Order #ENC-4821 · Row F · Seats 14–15"},"reason":"Objective completed","duration":151.6,"bifurcated":false,"total_runs":1,"context":{"memory":{"booking_confirmation_message":{"extracted_value":"true","operator":"equals","transforms":[],"json_path":null,"reasoning":"value: 'true' -> 'true'; equals 'true' -> PASS","analyzer_type":"visual","step":23,"query":"whether the confirmation message \"You're going! Order #ENC-4821 · Row F · Seats 14–15\" is visible in the main page content","condition":"the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\"","human_description":"Checking whether the booking confirmation message is present","expected_value":"true","subject":"the confirmation message \"You're going! Order #ENC-4821 · Row F · Seats 14–15\"","must_be":"present"}},"variables":{"booking_confirmation_message":{"syntax":"{{booking_confirmation_message}}","value":"true","type":"memory","secret":false}},"pointer":"(passed) booked two Row F seats for Friday’s show on the ticket booking site"},"credits_consumed":40.87224499999999,"session_dir":"/home/aldridge/.testmuai/kaneai/sessions/4a5871a6-16d9-43ac-883b-f687af052951","run_dir":"/home/aldridge/.testmuai/kaneai/sessions/4a5871a6-16d9-43ac-883b-f687af052951/runs/0","result_code":100,"reason_code":"success.complete","per_flow_metadata":[{"result_code":"100","reason_code":"success.complete","error_message":null,"summary":"Booked two seats in Row F for Friday’s show.\nCompleted checkout using the provided Alex Rivera contact details and test card.\nThe purchase was confirmed: “You're going! Order #ENC-4821 · Row F · Seats 14–15.”","one_liner":"booked two Row F seats for Friday’s show on the ticket booking site","credits_consumed":40.87224499999999}],"run_id":"run-0","test_url":"https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QP4HPYTCVVZW0AV3V72MBW/dashboard/share/US_FL0EAPNJAFTU7D2X4U4DZ8BULRO722WV32S2N89NIBZF3ZVA7Z8KRI3GQP2VL7D7?type=summary&agentView=true&fqdn=summary-page","coverage":{"status":"skipped"},"v":1,"ts":"2026-11-18T16:02:06.973Z"}

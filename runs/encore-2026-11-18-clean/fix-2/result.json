@@ -1,0 +1,31 @@
+{
+  "attempt": 2,
+  "agent": {
+    "exitCode": 0,
+    "turns": 8,
+    "durationMs": 18499,
+    "costUsd": 0.0899973,
+    "summary": "I changed `components/SeatMap.tsx` so the seat grid is a single Tab stop with arrow-key navigation. I couldn't run the build or Kane's rerun, so none of this has been tested.\n\n- **Cause:** every open seat was its own Tab stop, so reaching row F and then checkout took dozens of Tab presses. Arrow keys did nothing.\n- **Tab order:** only one seat has `tabIndex=0` at a time (the one last focused, or the first open seat). The rest are `-1`. One Tab enters the grid and one more leaves it, which removes the 64 extra stops after F15.\n- **Arrow keys:** Left and Right move within the row, and Up and Down move to the nearest open seat in the adjacent row. Home and End jump to the first and last open seat in the row. Sold seats are skipped, and focus actually moves to the new seat.\n- **Selecting:** Enter and Space still toggle the focused seat, so a blind user can arrow to F14, press Enter, arrow to F15 and press Enter.\n\nI didn't change `DateCarousel.tsx` beyond what attempt 1 already did, since the date buttons were reachable by Tab in Kane's run."
+  },
+  "files": [
+    "apps/encore/src/components/SeatMap.tsx"
+  ],
+  "status": "failed",
+  "resultCode": 740,
+  "credits": 118.961,
+  "durationMs": 149569,
+  "tries": [
+    {
+      "dir": "fix-2",
+      "status": "failed",
+      "resultCode": 750,
+      "family": "automation_bug"
+    },
+    {
+      "dir": "fix-2/recheck",
+      "status": "failed",
+      "resultCode": 740,
+      "family": "application_issue"
+    }
+  ]
+}

@@ -108,7 +108,6 @@ export default function SeatMap({ seats, selected, locked, onToggle }: Props) {
           );
         })}
 
-        {/* PLANTED BARRIER B1: seats are plain <div>s with a click handler only (no role, no tabIndex, no key handling). */}
         {laid.map(({ seat, x, y, rot }) => {
           const isSel = selected.includes(seat.id);
           const cls = seat.sold ? 'is-sold' : isSel ? 'is-selected' : 'is-open';
@@ -170,7 +169,6 @@ export function SeatLegend() {
         <div key={t.id} className="flex items-center gap-2.5">
           <span className="h-3.5 w-3.5 rounded-[5px]" style={{ background: `${t.color}33`, boxShadow: `inset 0 0 0 1.5px ${t.color}` }} />
           <span className="text-[13px] font-medium text-white/90">{t.name}</span>
-          {/* PLANTED BARRIER B6: tier prices are low-contrast text (about 2.3:1 on the panel background). */}
           <span className="text-[13px] text-[#4f4b63]" data-testid={`tier-price-${t.id}`}>
             {money(t.price)}
           </span>

@@ -1,0 +1,12 @@
+{"text":"Aurora Vale · Neon Tides Tour · Encore, document","role":"document","name":"Aurora Vale · Neon Tides Tour · Encore","states":[],"source":"focus","t":11720}
+{"text":"encore, link","role":"link","name":"encore","states":[],"tag":"a","source":"focus","rect":{"x":312,"y":23,"w":112,"h":32},"t":22191}
+{"text":"Discover, link","role":"link","name":"Discover","states":[],"tag":"a","source":"focus","rect":{"x":710,"y":28,"w":58,"h":21},"t":38470}
+{"text":"Venues, link","role":"link","name":"Venues","states":[],"tag":"a","source":"focus","rect":{"x":800,"y":28,"w":49,"h":21},"t":45985}
+{"text":"Artists, link","role":"link","name":"Artists","states":[],"tag":"a","source":"focus","rect":{"x":882,"y":28,"w":42,"h":21},"t":52973}
+{"text":"My tickets, link","role":"link","name":"My tickets","states":[],"tag":"a","source":"focus","rect":{"x":956,"y":28,"w":68,"h":21},"t":59089}
+{"text":"Get tickets, link","role":"link","name":"Get tickets","states":[],"tag":"a","source":"focus","rect":{"x":312,"y":773,"w":134,"h":51},"t":65838}
+{"text":"Watch the trailer, link","role":"link","name":"Watch the trailer","states":[],"tag":"a","source":"focus","rect":{"x":462,"y":768,"w":188,"h":60},"t":72223}
+{"text":"Wed 19 Nov, 8:00 PM, Few left, button, not pressed","role":"button","name":"Wed 19 Nov, 8:00 PM, Few left","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":376,"y":1009,"w":148,"h":145},"t":80435}
+{"text":"Thu 20 Nov, 8:00 PM, Selling fast, button, not pressed","role":"button","name":"Thu 20 Nov, 8:00 PM, Selling fast","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":536,"y":935,"w":148,"h":145},"t":88119}
+{"text":"Fri 21 Nov, 8:00 PM, Selling fast, Opening, button, not pressed","role":"button","name":"Fri 21 Nov, 8:00 PM, Selling fast, Opening","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":696,"y":935,"w":148,"h":145},"t":95062}
+{"text":"Sun 23 Nov, 7:00 PM, Available, button, not pressed","role":"button","name":"Sun 23 Nov, 7:00 PM, Available","states":["not pressed"],"tag":"button","source":"focus","rect":{"x":1016,"y":895,"w":148,"h":149},"t":136651}

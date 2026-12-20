@@ -1,0 +1,52 @@
+{
+  "lane": "blind",
+  "status": "failed",
+  "resultCode": 710,
+  "reasonCode": "assertion_error.final_verification",
+  "durationMs": 433300,
+  "kaneDurationMs": 433300,
+  "steps": 97,
+  "credits": 75.26,
+  "verdict": {
+    "confirmed": false,
+    "status": "broken",
+    "family": "automation_bug",
+    "category": "agent_misstep",
+    "category_proposal": "",
+    "severity": "major",
+    "root_cause": "The recorded actions show seat selection followed by two Enter presses, then an immediate page-text check. They do not show the required name, email, card details, or a verified final purchase action, so the agent likely asserted the confirmation from the wrong or incomplete page state.",
+    "agent_fault_assessment": "The agent caused the failure by proceeding to the final assertion after only the recorded seat-selection and Enter actions, without confirming that the checkout fields were completed and that the order-confirmation page had appeared. Nothing in the supplied evidence shows a product error, failed request, or incorrect product text.",
+    "bug_title": "Confirmation assertion ran before a completed checkout",
+    "signals": [],
+    "confidence": 0.82,
+    "suggestion": "Update the keyboard flow to verify each checkout field is filled, activate the final purchase control, wait for the confirmation page, and only then read and compare the full confirmation text.",
+    "one_liner": "The run checked for the order confirmation without evidence that it finished the required checkout and purchase flow.",
+    "relevant_steps": [
+      50,
+      73,
+      86,
+      94,
+      96
+    ],
+    "culprit_step": "0-96",
+    "credits_consumed": 5.2825999999999995,
+    "mode": "terminal"
+  },
+  "reason": "Final verification failed: \"By reading the page text as a screen reader would, the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\".\"",
+  "oneLiner": "The run checked for the order confirmation without evidence that it finished the required checkout and purchase flow.",
+  "testUrl": "https://test-manager.lambdatest.com/projects/01M7PWQWDBT7TJ0S8X5YD5THMK/test-cases/01M7QQZ93F1CBGJW4KHX65VNHV/dashboard/share/US_SXINUN8PYFQ09BKPVGG6MK982T6SZKLVB0B0WH3UNRP8504RR2DIA5YRYZ5RL8P3?type=summary&agentView=true&fqdn=summary-page",
+  "startedAt": "2026-11-18T16:31:18.764Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "objective": "You are a blind user who navigates with the keyboard only (Tab, Shift+Tab, Enter, Space, arrow keys).\nThe mouse does not work and the screen is black.\nBook 2 seats in row F for Friday's show.\nAt checkout use the name Alex Rivera, the email alex@example.com and the test card 4242 4242 4242 4242 with expiry 12/30 and CVC 123.\nVerify, by reading the page text as a screen reader would, that the page says \"You're going! Order #ENC-4821 · Row F · Seats 14–15\".",
+  "params": {
+    "maxSteps": 100,
+    "timeout": 900,
+    "assertionMode": "dom",
+    "bugDetection": "continue"
+  },
+  "exitCode": 1,
+  "kaneVersion": "0.10.6"
+}

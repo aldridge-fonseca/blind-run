@@ -3,10 +3,24 @@
 export type Rect = { x: number; y: number; w: number; h: number };
 
 export type RunSequenceItem =
-  | { kind: 'lane'; lane: 'sighted' | 'blind'; dir: string; t0?: number; t1?: number }
+  | { kind: 'lane'; lane: 'sighted' | 'blind'; dir: string; t0?: number; t1?: number; role?: 'recheck' | 'confirm'; of?: string }
   | { kind: 'fix'; attempt: number; dir: string; t0?: number; t1?: number };
 
-export type Barrier = { id: string; wcag: string; title: string; foundBy?: string; planted?: boolean; fixed?: boolean };
+export type Barrier = {
+  id: string;
+  wcag: string;
+  title: string;
+  foundBy?: string;
+  planted?: boolean;
+  fixed?: boolean;
+  /** fixed: Kane evidence proves it (analyzer flipped false -> true, or a blind pass of a task it blocked); unproven: only our own probe says so. */
+  status?: 'fixed' | 'unproven' | 'open';
+  evidence?: ('analyzer' | 'blind-pass')[];
+  kane?: { analyzerBefore: boolean | null; analyzerAfter: boolean | null; blindPass: boolean | null };
+  audit?: { before: boolean | null; after: boolean | null };
+};
+
+export type ExploreSummary = { label: string; stopReason?: string | null; credits?: number; findings: { axeRule: string | null; title?: string; severity?: string; confirmed?: boolean }[] };
 
 export type RunJson = {
   id: string;
@@ -21,7 +35,10 @@ export type RunJson = {
   app?: { name?: string; commit?: string | null };
   kaneVersion?: string;
   /** Totals over every Kane call in the run, including ones the show does not replay. */
-  kane?: { runs: number; credits: number };
+  kane?: { runs: number; credits: number; lanes?: { runs: number; credits: number }; analyzer?: { runs: number; credits: number }; explore?: { runs: number; credits: number } };
+  explore?: ExploreSummary;
+  /** Set on a run that a later run replaces as the featured one. */
+  superseded?: string;
   sequence?: RunSequenceItem[];
   outcome?: { blindBefore?: string; blindAfter?: string; barriers?: Barrier[] };
 };
@@ -144,4 +161,6 @@ export type Run = {
   lanes: Map<string, Lane>;
   fixes: Map<string, Fix>;
   sequence: RunSequenceItem[];
+  /** Live builds of the app served next to the Theater by `pnpm demo` (baseline and baseline + this run's fix). */
+  apps?: { baseline?: string; fixed?: string } | null;
 };
